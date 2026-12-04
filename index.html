@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#142f4a">
+<meta name="description" content="An educational guide to the culture, food, festivals, dance forms, geography and tourist places of India's 28 states.">
+<title>Incredible India | A Guide to 28 States</title>
+<style>
+:root{--navy:#142f4a;--blue:#245b72;--gold:#c99a45;--ink:#263746;--muted:#687887;--paper:#f3f6f9;--line:#dfe6ed;--white:#fff;--soft:#f7f9fb;--shadow:0 14px 34px rgba(20,47,74,.075)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:linear-gradient(180deg,#eaf0f5 0,#f6f8fa 340px);font-family:Inter,"Segoe UI",Arial,sans-serif;color:var(--ink);line-height:1.6}
+a{color:var(--blue)}
+button,input{font:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.hero{position:relative;overflow:hidden;background:linear-gradient(120deg,#10283f,#245b72 72%,#39758a);color:#fff;padding:58px 20px 54px}
+.hero:before,.hero:after{content:"";position:absolute;border:1px solid rgba(255,255,255,.13);border-radius:50%;pointer-events:none}
+.hero:before{width:380px;height:380px;left:-180px;top:-245px}
+.hero:after{width:440px;height:440px;right:-190px;bottom:-310px}
+.hero-inner{position:relative;width:min(1240px,94%);margin:auto}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;margin:0 0 14px;color:#f4d9a5;text-transform:uppercase;letter-spacing:2px;font-size:11px;font-weight:800}
+.eyebrow:before{content:"";width:28px;height:2px;background:var(--gold)}
+h1{font-size:clamp(36px,6vw,62px);line-height:1.04;letter-spacing:-2px;margin:0 0 14px;font-weight:800}
+.hero p{max-width:720px;color:#e5edf3;font-size:clamp(15px,2vw,18px);margin:0}
+.hero-meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:25px}
+.hero-meta span{border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);padding:7px 12px;border-radius:30px;font-size:12px;color:#f3f6f8}
+.page{width:min(1240px,94%);margin:30px auto 55px}
+.toolbar{display:flex;gap:12px;align-items:center;justify-content:space-between;margin-bottom:18px;flex-wrap:wrap}
+.search-wrap{flex:1;min-width:230px;position:relative}
+.search-wrap input{width:100%;padding:14px 16px;border:1px solid #d6e0e8;border-radius:13px;background:#fff;box-shadow:0 4px 14px rgba(20,47,74,.04);color:var(--ink)}
+.result-count{font-size:12px;color:var(--muted);font-weight:700}
+.layout{display:grid;grid-template-columns:minmax(245px,.78fr) minmax(0,2fr);gap:20px;align-items:start}
+.panel{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:var(--shadow);min-width:0}
+.panel h2{color:var(--navy);letter-spacing:-.45px;line-height:1.25}
+.panel-title{margin:0 0 5px;font-size:21px}
+.muted{margin:0;color:var(--muted);font-size:13px}
+.state-list{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:17px}
+.state-btn{min-height:42px;border:1px solid #e3eaf0;background:#f9fbfc;color:#30475a;padding:9px 10px;border-radius:10px;text-align:left;cursor:pointer;font-size:12px;font-weight:700;transition:.18s}
+.state-btn:hover{background:#edf3f8;border-color:#a9bdcc;transform:translateY(-1px)}
+.state-btn.active{background:var(--navy);border-color:var(--navy);color:#fff}
+.details-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-bottom:17px;border-bottom:1px solid var(--line)}
+.details-head h2{margin:0 0 4px;font-size:clamp(25px,3vw,32px)}
+.pill{display:inline-block;background:#f8f0df;color:#806025;padding:7px 11px;border-radius:30px;font-size:10px;font-weight:800;letter-spacing:.8px;white-space:nowrap}
+.info-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin:18px 0 25px}
+.info{background:var(--soft);border:1px solid #e9eef3;border-radius:13px;padding:14px;min-width:0}
+.info b{display:block;color:var(--blue);font-size:10px;text-transform:uppercase;letter-spacing:1px;margin-bottom:5px}
+.info span{display:block;font-size:13px;line-height:1.55;overflow-wrap:anywhere}
+.section-block{margin-top:27px;padding-top:22px;border-top:1px solid var(--line)}
+.section-heading{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.section-heading h2{margin:0;font-size:21px}
+.section-heading p{margin:0;color:var(--muted);font-size:12px}
+.extended-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.extended-card{background:#f8fafc;border:1px solid #e5ebf1;border-radius:14px;padding:15px;min-width:0}
+.extended-card h3{margin:0 0 6px;color:var(--blue);font-size:10px;letter-spacing:1px;text-transform:uppercase}
+.extended-card p{margin:0;font-size:13px;overflow-wrap:anywhere}
+.extended-card.route-card{background:#fff9ed;border-color:#efdfbd}
+.extended-card a{display:inline-block;margin-top:9px;font-size:12px;font-weight:800;text-decoration:none;border-bottom:1px solid currentColor}
+.data-note{font-size:11px;color:var(--muted);margin:12px 2px 0}
+.category-row{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.category{border:1px solid #dfe7ee;border-radius:30px;padding:8px 13px;background:#f7f9fb;color:var(--blue);font-size:12px;font-weight:750;cursor:pointer;transition:.18s}
+.category:hover{background:#edf3f8;border-color:#a9bdcc}
+.category.active{background:var(--blue);border-color:var(--blue);color:#fff}
+.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.photo-card{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 5px 16px rgba(20,47,74,.05);min-width:0;transition:transform .18s,box-shadow .18s}
+.photo-card:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(20,47,74,.1)}
+.photo-card img{display:block;width:100%;height:165px;object-fit:cover;background:#edf2f6}
+.photo-card h3{font-size:12px;line-height:1.45;margin:0;padding:11px 12px;color:#30475a;overflow-wrap:anywhere}
+.photo-card a{color:var(--blue);text-decoration:none}
+.photo-card a:hover{text-decoration:underline}
+.no-photo{padding:18px;background:#f8fafc;border:1px dashed #b9c8d4;border-radius:12px;color:#607386;font-size:13px}
+.hidden{display:none!important}
+footer{text-align:center;padding:25px 16px 32px;color:#778696;font-size:11px}
+footer strong{color:var(--navy)}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.state-list{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:620px){.hero{padding:44px 16px}.page{margin-top:19px}.panel{padding:16px;border-radius:16px}.state-list{grid-template-columns:repeat(2,minmax(0,1fr))}.info-grid,.extended-grid{grid-template-columns:1fr}.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.photo-card img{height:145px}}
+@media(max-width:390px){.gallery{grid-template-columns:1fr}.photo-card img{height:190px}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="hero-inner">
+    <p class="eyebrow">An educational journey across India</p>
+    <h1>Incredible India</h1>
+    <p>Discover the diversity of India's 28 states through their heritage, cuisine, festivals, performing arts, geography and places of interest.</p>
+    <div class="hero-meta"><span>28 States</span><span>Culture & Heritage</span><span>Food & Festivals</span><span>Travel Guide</span></div>
+  </div>
+</header>
+
+<main class="page">
+  <div class="toolbar">
+    <div class="search-wrap"><input id="search" type="search" placeholder="Search for a state…" aria-label="Search states"></div>
+    <div id="resultCount" class="result-count" aria-live="polite">28 states to explore</div>
+  </div>
+  <div class="layout">
+    <aside class="panel">
+      <h2 class="panel-title">Explore the States</h2>
+      <p class="muted">Select a state to discover its highlights.</p>
+      <div id="stateList" class="state-list"></div>
+    </aside>
+
+    <section class="panel" aria-live="polite">
+      <div class="details-head">
+        <div><h2 id="stateName">Andhra Pradesh</h2><p class="muted" id="intro">Discover the traditions and landmarks of this state.</p></div>
+        <span class="pill">INDIA • 28 STATES</span>
+      </div>
+      <div class="info-grid">
+        <div class="info"><b>Capital</b><span id="capital"></span></div>
+        <div class="info"><b>Languages</b><span id="languages"></span></div>
+        <div class="info"><b>Culture & heritage</b><span id="culture"></span></div>
+        <div class="info"><b>Traditional food</b><span id="food"></span></div>
+        <div class="info"><b>Festivals</b><span id="festivals"></span></div>
+        <div class="info"><b>Dance forms</b><span id="dance"></span></div>
+        <div class="info"><b>Places to explore</b><span id="places"></span></div>
+      </div>
+
+      <section class="section-block" aria-label="State facts and travel information">
+        <div class="section-heading"><h2>State Facts & Travel Guide</h2><p>Geography • Population • Routes</p></div>
+        <div id="extendedInfo" class="extended-grid"></div>
+        <p class="data-note">Population figures are from the 2011 Census. Chief Minister details can change; check the relevant state government's official website for the current officeholder. Neighbouring-state and waterbody lists are educational highlights, not exhaustive lists.</p>
+      </section>
+
+      <section class="section-block" aria-label="Photo gallery">
+        <div class="section-heading"><h2>Photo Gallery</h2><p>Explore photographs by category</p></div>
+        <div id="categories" class="category-row"></div>
+        <div id="gallery" class="gallery"></div>
+        <div id="noPhoto" class="no-photo hidden" role="status"></div>
+      </section>
+    </section>
+  </div>
+</main>
+<footer><strong>INCREDIBLE INDIA</strong> · An educational project celebrating India's diversity</footer>
+
+<script>
+"use strict";
+const states = [
+{name:"Andhra Pradesh",capital:"Amaravati",languages:"Telugu, Urdu",culture:"Kalamkari hand-painted textiles, Kondapalli toys, Etikoppaka wooden crafts, leather puppetry and traditional handicrafts",food:"Pulihora, Gongura Pachadi, Pesarattu",festivals:"Ugadi, Sankranti, Tirupati Brahmotsavam",dance:"Kuchipudi, Dhimsa",places:"Tirumala, Araku Valley, Lepakshi"},
+{name:"Arunachal Pradesh",capital:"Itanagar",languages:"English and indigenous languages such as Nyishi and Adi",culture:"Tribal handloom, bamboo crafts and community traditions",food:"Thukpa, Momos, Zan",festivals:"Losar, Solung, Nyokum",dance:"Ponung, Aji Lhamu",places:"Tawang Monastery, Ziro Valley, Namdapha National Park"},
+{name:"Assam",capital:"Dispur",languages:"Assamese, Bodo, Bengali",culture:"Muga silk, tea gardens, mask-making and satras",food:"Khar, Masor Tenga, Pitha",festivals:"Bihu, Ambubachi Mela",dance:"Bihu, Sattriya",places:"Kaziranga National Park, Kamakhya Temple, Majuli"},
+{name:"Bihar",capital:"Patna",languages:"Hindi, Maithili, Bhojpuri, Magahi",culture:"Madhubani painting, folk traditions and ancient learning centres",food:"Litti Chokha, Thekua, Khaja",festivals:"Chhath Puja, Sonepur Mela",dance:"Jat-Jatin, Jhijhiya",places:"Bodh Gaya, Nalanda, Rajgir"},
+{name:"Chhattisgarh",capital:"Raipur",languages:"Hindi, Chhattisgarhi, Gondi",culture:"Tribal crafts, bell-metal work and folk traditions",food:"Chila, Fara, Muthia",festivals:"Bastar Dussehra, Hareli",dance:"Panthi, Raut Nacha",places:"Chitrakote Falls, Bastar, Sirpur"},
+{name:"Goa",capital:"Panaji",languages:"Konkani, Marathi",culture:"Indo-Portuguese architecture, music and coastal traditions",food:"Fish Curry Rice, Bebinca, Xacuti",festivals:"Carnival, Shigmo, Sao Joao",dance:"Fugdi, Dhalo, Dekhni",places:"Old Goa Churches, beaches, Dudhsagar Falls"},
+{name:"Gujarat",capital:"Gandhinagar",languages:"Gujarati, Hindi",culture:"Bandhani textiles, Patola weaving and folk arts",food:"Dhokla, Thepla, Undhiyu",festivals:"Navratri, Uttarayan, Rann Utsav",dance:"Garba, Dandiya Raas",places:"Statue of Unity, Rann of Kutch, Somnath Temple"},
+{name:"Haryana",capital:"Chandigarh",languages:"Hindi, Haryanvi, Punjabi",culture:"Folk music, traditional crafts and rural traditions",food:"Bajra Khichdi, Hara Dhania Cholia, Kadhi",festivals:"Teej, Baisakhi, Surajkund Mela",dance:"Phag, Dhamal",places:"Kurukshetra, Sultanpur National Park, Pinjore Gardens"},
+{name:"Himachal Pradesh",capital:"Shimla (capital); Dharamshala (second capital)",languages:"Hindi, Pahari languages",culture:"Mountain traditions, woollen crafts and wooden temples",food:"Dham, Siddu, Chha Gosht",festivals:"Kullu Dussehra, Minjar Fair",dance:"Nati",places:"Shimla, Manali, Dharamshala, Spiti Valley"},
+{name:"Jharkhand",capital:"Ranchi",languages:"Hindi, Santhali, Nagpuri, Ho",culture:"Tribal art, forests and traditional handicrafts",food:"Dhuska, Thekua, Chilka Roti",festivals:"Sarhul, Karma, Tusu",dance:"Seraikella Chhau, Jhumair",places:"Hundru Falls, Betla National Park, Deoghar"},
+{name:"Karnataka",capital:"Bengaluru",languages:"Kannada, Tulu, Konkani",culture:"Mysore silk, sandalwood carving and classical arts",food:"Bisi Bele Bath, Ragi Mudde, Mysore Pak",festivals:"Mysuru Dasara, Ugadi, Karaga",dance:"Dollu Kunitha, Yakshagana",places:"Hampi, Mysuru Palace, Coorg"},
+{name:"Kerala",capital:"Thiruvananthapuram",languages:"Malayalam",culture:"Backwaters, coir crafts and handloom traditions",food:"Appam with stew, Puttu, Sadya",festivals:"Onam, Vishu, Thrissur Pooram",dance:"Kathakali, Mohiniyattam, Theyyam",places:"Alappuzha, Munnar, Fort Kochi"},
+{name:"Madhya Pradesh",capital:"Bhopal",languages:"Hindi, Bundeli, Malvi",culture:"Tribal art, stone architecture and classical arts",food:"Poha, Dal Bafla, Bhutte Ka Kees",festivals:"Bhagoria, Khajuraho Dance Festival",dance:"Matki, Rai",places:"Khajuraho Temples, Sanchi Stupa, Kanha National Park"},
+{name:"Maharashtra",capital:"Mumbai",languages:"Marathi, Hindi",culture:"Warli art, forts and coastal traditions",food:"Vada Pav, Puran Poli, Misal Pav",festivals:"Ganesh Chaturthi, Gudi Padwa",dance:"Lavani, Koli Dance",places:"Ajanta and Ellora Caves, Gateway of India, Raigad Fort"},
+{name:"Manipur",capital:"Imphal",languages:"Meitei (Manipuri), English",culture:"Handloom weaving, traditional arts and martial arts",food:"Eromba, Kangshoi, Chamthong",festivals:"Yaoshang, Ningol Chakouba",dance:"Manipuri Ras Leela, Pung Cholom",places:"Loktak Lake, Kangla Fort, Keibul Lamjao National Park"},
+{name:"Meghalaya",capital:"Shillong",languages:"Khasi, Garo, English",culture:"Living root bridges, matrilineal traditions and weaving",food:"Jadoh, Dohneiiong, Tungrymbai",festivals:"Wangala, Nongkrem Dance Festival",dance:"Wangala, Nongkrem Dance",places:"Cherrapunji, Dawki, Living Root Bridges"},
+{name:"Mizoram",capital:"Aizawl",languages:"Mizo, English",culture:"Bamboo crafts, community life and traditional music",food:"Bai, Sawhchiar, Vawksa Rep",festivals:"Chapchar Kut, Mim Kut, Pawl Kut",dance:"Cheraw (Bamboo Dance), Khuallam",places:"Aizawl, Reiek, Phawngpui"},
+{name:"Nagaland",capital:"Kohima",languages:"English, Nagamese and Naga languages",culture:"Naga shawls, wood carving and rich tribal heritage",food:"Smoked Pork, Galho, Bamboo Shoot dishes",festivals:"Hornbill Festival, Moatsu",dance:"Chang Lo, Zeliang",places:"Kohima War Cemetery, Dzukou Valley, Kisama Heritage Village"},
+{name:"Odisha",capital:"Bhubaneswar",languages:"Odia",culture:"Pattachitra painting, silver filigree, appliqué work and Jagannath temple traditions",food:"Chhena Poda, Puri Mahaprasad, Khaja, Kakara Pitha, Poda Pitha, Pakhala Bhata",festivals:"Bali Jatra, Magha Saptami, Prathamastami, Kartika Purnima, Rath Yatra, Raja Parba",dance:"Odissi, Gotipua, Chhau",places:"Jagannath Temple, Konark Sun Temple, Chilika Lake"},
+{name:"Punjab",capital:"Chandigarh",languages:"Punjabi, Hindi",culture:"Phulkari embroidery, music and farming traditions",food:"Makki di Roti, Sarson da Saag, Amritsari Kulcha",festivals:"Baisakhi, Lohri, Gurpurab",dance:"Bhangra, Giddha",places:"Golden Temple, Jallianwala Bagh, Wagah Border"},
+{name:"Rajasthan",capital:"Jaipur",languages:"Hindi, Rajasthani languages",culture:"Forts, miniature painting, puppetry and textiles",food:"Dal Baati Churma, Gatte ki Sabzi, Ghevar",festivals:"Gangaur, Teej, Pushkar Fair",dance:"Ghoomar, Kalbelia",places:"Jaipur, Jaisalmer Fort, Udaipur"},
+{name:"Sikkim",capital:"Gangtok",languages:"Nepali, Sikkimese, Lepcha, English",culture:"Monasteries, mountain traditions and handloom crafts",food:"Momos, Thukpa, Phagshapa",festivals:"Losar, Saga Dawa, Pang Lhabsol",dance:"Singhi Chham, Maruni",places:"Tsomgo Lake, Nathula Pass, Rumtek Monastery"},
+{name:"Tamil Nadu",capital:"Chennai",languages:"Tamil",culture:"Dravidian temples, classical music and bronze sculpture",food:"Idli, Dosa, Pongal, Chettinad dishes",festivals:"Pongal, Tamil New Year, Thaipusam",dance:"Bharatanatyam, Karagattam",places:"Meenakshi Temple, Mahabalipuram, Ooty"},
+{name:"Telangana",capital:"Hyderabad",languages:"Telugu, Urdu",culture:"Deccani heritage, handlooms, Bathukamma and Bonalu traditions",food:"Hyderabadi Biryani, Sarva Pindi, Sakinalu",festivals:"Bathukamma, Bonalu, Sammakka Saralamma Jatara",dance:"Perini Shivatandavam, Lambadi",places:"Charminar, Golconda Fort, Ramappa Temple"},
+{name:"Tripura",capital:"Agartala",languages:"Bengali, Kokborok, English",culture:"Bamboo crafts, handloom and tribal traditions",food:"Mui Borok, Chakhwi, Wahan Mosdeng",festivals:"Kharchi Puja, Garia Puja, Ker Puja",dance:"Hojagiri, Garia",places:"Ujjayanta Palace, Neermahal, Unakoti"},
+{name:"Uttar Pradesh",capital:"Lucknow",languages:"Hindi, Urdu",culture:"Awadhi cuisine, chikankari embroidery and classical arts",food:"Kebabs, Tunday-style dishes, Petha",festivals:"Holi, Diwali, Kumbh Mela",dance:"Kathak, Raslila",places:"Taj Mahal, Varanasi Ghats, Fatehpur Sikri"},
+{name:"Uttarakhand",capital:"Dehradun (winter), Gairsain (summer)",languages:"Hindi, Garhwali, Kumaoni",culture:"Mountain traditions, folk music and woollen crafts",food:"Kafuli, Aloo ke Gutke, Bal Mithai",festivals:"Harela, Phool Dei, Nanda Devi Raj Jat",dance:"Chholiya, Langvir Nritya",places:"Kedarnath, Nainital, Valley of Flowers"},
+{name:"West Bengal",capital:"Kolkata",languages:"Bengali, Nepali, Hindi",culture:"Literature, terracotta temples, handloom and arts",food:"Macher Jhol, Rasgulla, Mishti Doi",festivals:"Durga Puja, Poila Boishakh",dance:"Purulia Chhau, Gaudiya Nritya",places:"Victoria Memorial, Sundarbans, Darjeeling"}
+];
+const stateExtras = {"Andhra Pradesh":{"population":"49,386,799","cm":"Please verify the current officeholder on the official state government website.","neighbors":"Telangana, Chhattisgarh, Odisha, Karnataka, Tamil Nadu","rivers":"Godavari, Krishna, Penna, Vamsadhara","water":"Kolleru Lake, Pulicat Lake, Nagarjuna Sagar Reservoir"},"Arunachal Pradesh":{"population":"1,383,727","cm":"Please verify the current officeholder on the official state government website.","neighbors":"Assam, Nagaland","rivers":"Siang, Subansiri, Lohit, Kameng","water":"Sela Lake, Sangestar Tso"},"Assam":{"population":"31,205,576","cm":"Please verify the current officeholder on the official state government website.","neighbors":"Arunachal Pradesh, Nagaland, Manipur, Mizoram, Tripura, Meghalaya, West Bengal","rivers":"Brahmaputra, Barak, Manas, Subansiri","water":"Deepor Beel, Chandubi Lake, Son Beel"},"Bihar":{"population":"104,099,452","cm":"Please verify the current officeholder on the official state government website.","neighbors":"Uttar Pradesh, Jharkhand, West Bengal","rivers":"Ganga, Kosi, Gandak, Son, Bagmati","water":"Kanwar Lake, Ghora Katora Lake, Durgawati Reservoir"},"Chhattisgarh":{"population":"25,545,198","cm":"Please verify the current officeholder on the official state government website.","neighbors":"Madhya Pradesh, Maharashtra, Telangana, Andhra Pradesh, Odisha, Jharkhand, Uttar Pradesh","rivers":"Mahanadi, Indravati, Hasdeo, Shivnath","water":"Gangrel Reservoir, Hasdeo Bango Reservoir, Dalpat Sagar"},"Goa":{"population":"1,458,545","cm":"Please verify the current officeholder on the official state government websi
