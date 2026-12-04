@@ -106,4 +106,159 @@ const states = [
 {name:"Tamil Nadu",capital:"Chennai",languages:"Tamil, English",population:"72.1 million (2011)",neighbors:"Kerala, Karnataka, Andhra Pradesh",rivers:"Kaveri, Vaigai, Palar, Tamiraparani",waters:"Mettur Reservoir, Ooty Lake, Pulicat Lake",food:"Idli, Dosa, Pongal, Chettinad dishes, Filter Coffee",festivals:"Pongal, Tamil New Year, Karthigai Deepam, Thaipusam",dance:"Bharatanatyam, Karagattam, Kummi, Oyilattam",route:"Chennai is a major road, rail and air hub; the state has an extensive rail network."},
 {name:"Telangana",capital:"Hyderabad",languages:"Telugu, Urdu",population:"35.0 million (2011)",neighbors:"Maharashtra, Chhattisgarh, Karnataka, Andhra Pradesh",rivers:"Godavari, Krishna, Musi, Manjeera",waters:"Hussain Sagar, Nagarjuna Sagar, Pakhal Lake, Ramappa Lake",food:"Hyderabadi Biryani, Sarva Pindi, Sakinalu, Qubani ka Meetha",festivals:"Bathukamma, Bonalu, Sammakka-Saralamma Jatara, Ugadi",dance:"Perini Shivatandavam, Lambadi, Dappu",route:"Hyderabad is the state's main road, rail and air hub; major highways connect district headquarters."},
 {name:"Tripura",capital:"Agartala",languages:"Bengali, Kokborok, English",population:"3.67 million (2011)",neighbors:"Assam, Mizoram; international border with Bangladesh",rivers:"Gumti, Khowai, Manu, Feni",waters:"Dumboor Lake, Rudrasagar Lake",food:"Mui Borok, Chakhwi, Wahan Mosdeng, Bangui rice",festivals:"Kharchi Puja, Garia Puja, Ker Puja, Durga Puja",dance:"Hojagiri, Garia, Lebang Boomani",route:"Agartala is connected by road and rail; local routes reach major heritage sites."},
-{name:"Uttar Pradesh",capital:"Lucknow",languages:"Hindi, Urdu, Awadhi, Braj and Bhojpuri",population:"199.8 million (2011)",neighbors:"Uttarakhand, Himachal Pradesh, Haryana, Rajasthan, Madhya Pradesh, Chhattisgarh, Jharkhand, Bihar; international border with Nepal",rivers:"Ganga, Yamuna, Gomti, Ghaghara, Rapti",waters:"Bakhira Lake, Sandi Bird Sanctuary wetlands, Ramgarh Tal",food:"Awadhi kebabs, Tunday-style cuisine, Bedai-Kachori, Petha",festivals:"Kumbh Mela, Deepotsav, Holi, Janmas
+{name:"Uttar Pradesh",capital:"Lucknow",languages:"Hindi, Urdu, Awadhi, Braj and Bhojpuri",population:"199.8 million (2011)",neighbors:"Uttarakhand, Himachal Pradesh, Haryana, Rajasthan, Madhya Pradesh, Chhattisgarh, Jharkhand, Bihar; international border with Nepal",rivers:"Ganga, Yamuna, Gomti, Ghaghara, Rapti",waters:"Bakhira Lake, Sandi Bird Sanctuary wetlands, Ramgarh Tal",food:"Awadhi kebabs, Tunday-style cuisine, Bedai-Kachori, Petha",festivals:"Kumbh Mela, Deepotsav, Holi, Janmashtami",dance:"Kathak, Raslila, Charkula, Nautanki",route:"Lucknow, Agra and Varanasi are connected by major highways, rail and air routes."},
+{name:"Uttarakhand",capital:"Dehradun (winter), Gairsain (summer)",languages:"Hindi, Garhwali, Kumaoni",population:"10.09 million (2011)",neighbors:"Himachal Pradesh, Uttar Pradesh; international borders with China and Nepal",rivers:"Ganga, Yamuna, Alaknanda, Bhagirathi, Mandakini",waters:"Bhimtal, Naini Lake, Tehri Lake, Roopkund",food:"Kafuli, Aloo ke Gutke, Chainsoo, Bal Mithai",festivals:"Kumbh Mela, Harela, Nanda Devi Raj Jat, Phool Dei",dance:"Chholiya, Langvir Nritya, Jhora",route:"Dehradun and Haridwar are major gateways; mountain travel needs route and weather checks."},
+{name:"West Bengal",capital:"Kolkata",languages:"Bengali, Nepali, Hindi and others",population:"91.3 million (2011)",neighbors:"Sikkim, Assam, Bihar, Jharkhand, Odisha; international borders with Bangladesh, Nepal and Bhutan",rivers:"Hooghly, Damodar, Teesta, Mahananda, Ganga",waters:"Sundarbans waterways, Mirik Lake, East Kolkata Wetlands",food:"Macher Jhol, Shorshe Ilish, Rasgulla, Sandesh, Mishti Doi",festivals:"Durga Puja, Kali Puja, Poila Boishakh, Poush Mela",dance:"Chhau, Gaudiya Nritya, Rabindra Nritya",route:"Kolkata is a major transport hub; rail and road routes connect the hills, coast and heritage towns."}
+];
+
+const listEl = document.getElementById("stateList");
+const content = document.getElementById("content");
+const search = document.getElementById("search");
+let currentState = null;
+let currentCategory = "culture";
+let requestNumber = 0;
+
+const categories = [
+  {key:"culture", label:"Culture", terms:"traditional culture heritage"},
+  {key:"food", label:"Food", terms:"traditional food cuisine dish"},
+  {key:"festivals", label:"Festivals", terms:"festival celebration"},
+  {key:"dance", label:"Dance", terms:"traditional dance performance"},
+];
+
+function renderList(filter = "") {
+  listEl.replaceChildren();
+  const matches = states.filter(state =>
+    state.name.toLowerCase().includes(filter.trim().toLowerCase())
+  );
+  matches.forEach(state => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "state-btn" + (currentState && currentState.name === state.name ? " active" : "");
+    button.textContent = state.name;
+    button.addEventListener("click", () => showState(state.name));
+    listEl.appendChild(button);
+  });
+  if (!matches.length) {
+    const message = document.createElement("p");
+    message.className = "route-note";
+    message.textContent = "No state found. Try another name.";
+    listEl.appendChild(message);
+  }
+}
+
+function info(label, value) {
+  return `<div class="info"><b>${label}</b><span>${value}</span></div>`;
+}
+
+function showState(name) {
+  const state = states.find(item => item.name === name);
+  if (!state) return;
+  currentState = state;
+  currentCategory = "culture";
+  renderList(search.value);
+
+  content.innerHTML = `
+    <div class="hero"><small>Explore the state</small><h2>${state.name}</h2>
+      <p>Discover its geography, traditions, cuisine and culture.</p>
+      <div class="stats">
+        <div class="stat"><b>${state.capital.split(" (")[0]}</b><span>Capital</span></div>
+        <div class="stat"><b>2011</b><span>Population census reference</span></div>
+        <div class="stat"><b>India</b><span>Country</span></div>
+      </div>
+    </div>
+    <div class="details">
+      <h3 class="section-title">State at a glance</h3>
+      <div class="info-grid">
+        ${info("Capital", state.capital)}${info("Languages", state.languages)}
+        ${info("Population", state.population)}${info("Neighbouring states / borders", state.neighbors)}
+        ${info("Major rivers", state.rivers)}${info("Lakes and waterbodies", state.waters)}
+      </div>
+      <h3 class="section-title">Culture and traditions</h3>
+      <div class="info-grid">
+        ${info("Traditional food", state.food)}${info("Festivals", state.festivals)}
+        ${info("Dance forms", state.dance)}
+      </div>
+      <h3 class="section-title">Explore photographs</h3>
+      <div class="tabs" id="tabs">
+        ${categories.map(category => `<button type="button" class="tab ${category.key === currentCategory ? "active" : ""}" data-key="${category.key}">${category.label}</button>`).join("")}
+      </div>
+      <div id="photoStatus" class="photo-status">Loading photographs from Wikimedia Commons...</div>
+      <div id="gallery" class="gallery"></div>
+      <h3 class="section-title">Travel and route note</h3>
+      <p class="route-note">${state.route}</p>
+      <p class="route-note">Note: Population figures refer to Census 2011 unless otherwise stated. Check current official information before final submission.</p>
+    </div>`;
+
+  document.getElementById("tabs").addEventListener("click", event => {
+    const button = event.target.closest("button[data-key]");
+    if (!button) return;
+    currentCategory = button.dataset.key;
+    document.querySelectorAll("#tabs .tab").forEach(tab => tab.classList.toggle("active", tab === button));
+    loadPhotos();
+  });
+  loadPhotos();
+  content.scrollIntoView({behavior:"smooth", block:"start"});
+}
+
+async function loadPhotos() {
+  if (!currentState) return;
+  const state = currentState;
+  const category = categories.find(item => item.key === currentCategory);
+  const token = ++requestNumber;
+  const status = document.getElementById("photoStatus");
+  const gallery = document.getElementById("gallery");
+  if (!status || !gallery) return;
+
+  status.textContent = `Finding ${category.label.toLowerCase()} photographs for ${state.name}...`;
+  gallery.replaceChildren();
+  const query = `${state.name} India ${category.terms}`;
+  const api = "https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch=" +
+    encodeURIComponent(query) + "&gsrnamespace=6&gsrlimit=9&prop=imageinfo&iiprop=url&iiurlwidth=720&format=json&origin=*";
+
+  try {
+    const response = await fetch(api);
+    if (!response.ok) throw new Error("Photo service unavailable");
+    const data = await response.json();
+    if (token !== requestNumber) return;
+    const pages = Object.values(data.query?.pages || {}).filter(page => page.imageinfo?.[0]?.thumburl);
+    if (!pages.length) {
+      status.textContent = "No photographs found for this category. Try another tab.";
+      gallery.innerHTML = '<div class="empty">No images available right now.</div>';
+      return;
+    }
+    status.textContent = `Online Wikimedia Commons image results for ${state.name}.`;
+    pages.forEach(page => {
+      const imageInfo = page.imageinfo[0];
+      const card = document.createElement("article");
+      card.className = "photo";
+      const link = document.createElement("a");
+      link.href = imageInfo.descriptionurl || "https://commons.wikimedia.org/";
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      const image = document.createElement("img");
+      image.loading = "lazy";
+      image.src = imageInfo.thumburl;
+      image.alt = page.title.replace(/^File:/, "");
+      const caption = document.createElement("div");
+      caption.className = "caption";
+      caption.textContent = image.alt;
+      const note = document.createElement("small");
+      note.textContent = "Open source and licence details";
+      caption.appendChild(note);
+      link.append(image, caption);
+      card.appendChild(link);
+      gallery.appendChild(card);
+    });
+  } catch (error) {
+    if (token !== requestNumber) return;
+    status.textContent = "Photos could not load. Check your internet connection and try again.";
+    gallery.innerHTML = '<div class="empty">The online photo service is temporarily unavailable.</div>';
+  }
+}
+
+search.addEventListener("input", () => renderList(search.value));
+renderList();
+if (states.length !== 28) console.error("Expected 28 states, found:", states.length);
+</script>
+</body>
+</html>
