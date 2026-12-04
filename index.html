@@ -4,133 +4,48 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#142f4a">
-<meta name="description" content="An educational guide to the culture, food, festivals, dance forms, geography and tourist places of India's 28 states.">
-<title>Incredible India | A Guide to 28 States</title>
+<title>Incredible India | Explore 28 States</title>
 <style>
-:root{--navy:#142f4a;--blue:#245b72;--gold:#c99a45;--ink:#263746;--muted:#687887;--paper:#f3f6f9;--line:#dfe6ed;--white:#fff;--soft:#f7f9fb;--shadow:0 14px 34px rgba(20,47,74,.075)}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:linear-gradient(180deg,#eaf0f5 0,#f6f8fa 340px);font-family:Inter,"Segoe UI",Arial,sans-serif;color:var(--ink);line-height:1.6}
-a{color:var(--blue)}
-button,input{font:inherit}
-:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-.hero{position:relative;overflow:hidden;background:linear-gradient(120deg,#10283f,#245b72 72%,#39758a);color:#fff;padding:58px 20px 54px}
-.hero:before,.hero:after{content:"";position:absolute;border:1px solid rgba(255,255,255,.13);border-radius:50%;pointer-events:none}
-.hero:before{width:380px;height:380px;left:-180px;top:-245px}
-.hero:after{width:440px;height:440px;right:-190px;bottom:-310px}
-.hero-inner{position:relative;width:min(1240px,94%);margin:auto}
-.eyebrow{display:inline-flex;align-items:center;gap:9px;margin:0 0 14px;color:#f4d9a5;text-transform:uppercase;letter-spacing:2px;font-size:11px;font-weight:800}
-.eyebrow:before{content:"";width:28px;height:2px;background:var(--gold)}
-h1{font-size:clamp(36px,6vw,62px);line-height:1.04;letter-spacing:-2px;margin:0 0 14px;font-weight:800}
-.hero p{max-width:720px;color:#e5edf3;font-size:clamp(15px,2vw,18px);margin:0}
-.hero-meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:25px}
-.hero-meta span{border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);padding:7px 12px;border-radius:30px;font-size:12px;color:#f3f6f8}
-.page{width:min(1240px,94%);margin:30px auto 55px}
-.toolbar{display:flex;gap:12px;align-items:center;justify-content:space-between;margin-bottom:18px;flex-wrap:wrap}
-.search-wrap{flex:1;min-width:230px;position:relative}
-.search-wrap input{width:100%;padding:14px 16px;border:1px solid #d6e0e8;border-radius:13px;background:#fff;box-shadow:0 4px 14px rgba(20,47,74,.04);color:var(--ink)}
-.result-count{font-size:12px;color:var(--muted);font-weight:700}
-.layout{display:grid;grid-template-columns:minmax(245px,.78fr) minmax(0,2fr);gap:20px;align-items:start}
-.panel{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:var(--shadow);min-width:0}
-.panel h2{color:var(--navy);letter-spacing:-.45px;line-height:1.25}
-.panel-title{margin:0 0 5px;font-size:21px}
-.muted{margin:0;color:var(--muted);font-size:13px}
-.state-list{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:17px}
-.state-btn{min-height:42px;border:1px solid #e3eaf0;background:#f9fbfc;color:#30475a;padding:9px 10px;border-radius:10px;text-align:left;cursor:pointer;font-size:12px;font-weight:700;transition:.18s}
-.state-btn:hover{background:#edf3f8;border-color:#a9bdcc;transform:translateY(-1px)}
-.state-btn.active{background:var(--navy);border-color:var(--navy);color:#fff}
-.details-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-bottom:17px;border-bottom:1px solid var(--line)}
-.details-head h2{margin:0 0 4px;font-size:clamp(25px,3vw,32px)}
-.pill{display:inline-block;background:#f8f0df;color:#806025;padding:7px 11px;border-radius:30px;font-size:10px;font-weight:800;letter-spacing:.8px;white-space:nowrap}
-.info-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin:18px 0 25px}
-.info{background:var(--soft);border:1px solid #e9eef3;border-radius:13px;padding:14px;min-width:0}
-.info b{display:block;color:var(--blue);font-size:10px;text-transform:uppercase;letter-spacing:1px;margin-bottom:5px}
-.info span{display:block;font-size:13px;line-height:1.55;overflow-wrap:anywhere}
-.section-block{margin-top:27px;padding-top:22px;border-top:1px solid var(--line)}
-.section-heading{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:14px}
-.section-heading h2{margin:0;font-size:21px}
-.section-heading p{margin:0;color:var(--muted);font-size:12px}
-.extended-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.extended-card{background:#f8fafc;border:1px solid #e5ebf1;border-radius:14px;padding:15px;min-width:0}
-.extended-card h3{margin:0 0 6px;color:var(--blue);font-size:10px;letter-spacing:1px;text-transform:uppercase}
-.extended-card p{margin:0;font-size:13px;overflow-wrap:anywhere}
-.extended-card.route-card{background:#fff9ed;border-color:#efdfbd}
-.extended-card a{display:inline-block;margin-top:9px;font-size:12px;font-weight:800;text-decoration:none;border-bottom:1px solid currentColor}
-.data-note{font-size:11px;color:var(--muted);margin:12px 2px 0}
-.category-row{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
-.category{border:1px solid #dfe7ee;border-radius:30px;padding:8px 13px;background:#f7f9fb;color:var(--blue);font-size:12px;font-weight:750;cursor:pointer;transition:.18s}
-.category:hover{background:#edf3f8;border-color:#a9bdcc}
-.category.active{background:var(--blue);border-color:var(--blue);color:#fff}
-.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
-.photo-card{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 5px 16px rgba(20,47,74,.05);min-width:0;transition:transform .18s,box-shadow .18s}
-.photo-card:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(20,47,74,.1)}
-.photo-card img{display:block;width:100%;height:165px;object-fit:cover;background:#edf2f6}
-.photo-card h3{font-size:12px;line-height:1.45;margin:0;padding:11px 12px;color:#30475a;overflow-wrap:anywhere}
-.photo-card a{color:var(--blue);text-decoration:none}
-.photo-card a:hover{text-decoration:underline}
-.no-photo{padding:18px;background:#f8fafc;border:1px dashed #b9c8d4;border-radius:12px;color:#607386;font-size:13px}
-.hidden{display:none!important}
-footer{text-align:center;padding:25px 16px 32px;color:#778696;font-size:11px}
-footer strong{color:var(--navy)}
-@media(max-width:850px){.layout{grid-template-columns:1fr}.state-list{grid-template-columns:repeat(4,minmax(0,1fr))}}
-@media(max-width:620px){.hero{padding:44px 16px}.page{margin-top:19px}.panel{padding:16px;border-radius:16px}.state-list{grid-template-columns:repeat(2,minmax(0,1fr))}.info-grid,.extended-grid{grid-template-columns:1fr}.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.photo-card img{height:145px}}
-@media(max-width:390px){.gallery{grid-template-columns:1fr}.photo-card img{height:190px}}
+:root{--navy:#142f4a;--blue:#245b72;--gold:#c99a45;--ink:#263746;--muted:#687887;--line:#dfe6ed;--paper:#f3f6f9}
+*{box-sizing:border-box}body{margin:0;background:#f3f6f9;color:var(--ink);font-family:Arial,Segoe UI,sans-serif;line-height:1.55}
+.hero{background:linear-gradient(120deg,#10283f,#245b72);color:white;padding:42px 5%}.hero h1{font-size:clamp(34px,6vw,56px);margin:0 0 8px}.hero p{max-width:760px;margin:0;color:#e5edf3}
+main{width:min(1200px,94%);margin:24px auto}.toolbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:16px}input{flex:1;min-width:220px;padding:13px;border:1px solid #cbd6df;border-radius:10px;font-size:16px}.count{font-size:13px;color:var(--muted);font-weight:bold}
+.layout{display:grid;grid-template-columns:minmax(240px,.8fr) minmax(0,2fr);gap:18px;align-items:start}.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 8px 25px #142f4a0d;min-width:0}.panel h2{color:var(--navy);margin:0 0 6px}.muted{color:var(--muted);font-size:13px;margin:0}
+#stateList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:16px}.state-btn{padding:10px 8px;border:1px solid #dce5ec;border-radius:9px;background:#f8fafc;color:#30475a;text-align:left;font-weight:bold;font-size:12px;cursor:pointer}.state-btn:hover{border-color:var(--blue);background:#edf4f7}.state-btn.active{background:var(--navy);color:white;border-color:var(--navy)}
+#details{min-height:400px}.head{display:flex;justify-content:space-between;gap:12px;align-items:start;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:14px}.head h2{font-size:clamp(25px,4vw,34px);margin:0}.pill{background:#f8f0df;color:#806025;border-radius:20px;padding:6px 10px;font-size:10px;font-weight:bold}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}.info{background:#f7f9fb;border:1px solid #e8edf2;border-radius:11px;padding:13px}.info b{display:block;color:var(--blue);font-size:11px;text-transform:uppercase;letter-spacing:.7px;margin-bottom:5px}.info span{font-size:14px;overflow-wrap:anywhere}
+.travel{margin-top:20px;border-top:1px solid var(--line);padding-top:16px}.travel h3{color:var(--navy);margin:0 0 10px}.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.fact{background:#fff9ed;border:1px solid #efdfbd;border-radius:10px;padding:12px;font-size:13px}.fact b{display:block;color:#806025;font-size:10px;text-transform:uppercase;letter-spacing:.7px;margin-bottom:4px}
+footer{text-align:center;color:#778696;font-size:12px;padding:24px}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.grid,.facts{grid-template-columns:1fr}#stateList{grid-template-columns:repeat(2,minmax(0,1fr))}.panel{padding:15px}}
 </style>
 </head>
 <body>
-<header class="hero">
-  <div class="hero-inner">
-    <p class="eyebrow">An educational journey across India</p>
-    <h1>Incredible India</h1>
-    <p>Discover the diversity of India's 28 states through their heritage, cuisine, festivals, performing arts, geography and places of interest.</p>
-    <div class="hero-meta"><span>28 States</span><span>Culture & Heritage</span><span>Food & Festivals</span><span>Travel Guide</span></div>
-  </div>
-</header>
-
-<main class="page">
-  <div class="toolbar">
-    <div class="search-wrap"><input id="search" type="search" placeholder="Search for a state…" aria-label="Search states"></div>
-    <div id="resultCount" class="result-count" aria-live="polite">28 states to explore</div>
-  </div>
-  <div class="layout">
-    <aside class="panel">
-      <h2 class="panel-title">Explore the States</h2>
-      <p class="muted">Select a state to discover its highlights.</p>
-      <div id="stateList" class="state-list"></div>
-    </aside>
-
-    <section class="panel" aria-live="polite">
-      <div class="details-head">
-        <div><h2 id="stateName">Andhra Pradesh</h2><p class="muted" id="intro">Discover the traditions and landmarks of this state.</p></div>
-        <span class="pill">INDIA • 28 STATES</span>
-      </div>
-      <div class="info-grid">
-        <div class="info"><b>Capital</b><span id="capital"></span></div>
-        <div class="info"><b>Languages</b><span id="languages"></span></div>
-        <div class="info"><b>Culture & heritage</b><span id="culture"></span></div>
-        <div class="info"><b>Traditional food</b><span id="food"></span></div>
-        <div class="info"><b>Festivals</b><span id="festivals"></span></div>
-        <div class="info"><b>Dance forms</b><span id="dance"></span></div>
-        <div class="info"><b>Places to explore</b><span id="places"></span></div>
-      </div>
-
-      <section class="section-block" aria-label="State facts and travel information">
-        <div class="section-heading"><h2>State Facts & Travel Guide</h2><p>Geography • Population • Routes</p></div>
-        <div id="extendedInfo" class="extended-grid"></div>
-        <p class="data-note">Population figures are from the 2011 Census. Chief Minister details can change; check the relevant state government's official website for the current officeholder. Neighbouring-state and waterbody lists are educational highlights, not exhaustive lists.</p>
-      </section>
-
-      <section class="section-block" aria-label="Photo gallery">
-        <div class="section-heading"><h2>Photo Gallery</h2><p>Explore photographs by category</p></div>
-        <div id="categories" class="category-row"></div>
-        <div id="gallery" class="gallery"></div>
-        <div id="noPhoto" class="no-photo hidden" role="status"></div>
-      </section>
-    </section>
-  </div>
+<header class="hero"><h1>Incredible India</h1><p>Explore India's 28 states through their culture, traditional food, festivals, dance forms and famous places.</p></header>
+<main>
+<div class="toolbar"><input id="search" type="search" placeholder="Search for a state..." aria-label="Search states"><span class="count" id="resultCount">28 states to explore</span></div>
+<div class="layout">
+<aside class="panel"><h2>Explore the States</h2><p class="muted">Tap any state name to open its details.</p><div id="stateList"></div></aside>
+<section class="panel" id="details" aria-live="polite">
+<div class="head"><div><h2 id="stateName">Andhra Pradesh</h2><p class="muted" id="intro">Select a state from the list to explore.</p></div><span class="pill">INDIA • 28 STATES</span></div>
+<div class="grid">
+<div class="info"><b>Capital</b><span id="capital"></span></div>
+<div class="info"><b>Languages</b><span id="languages"></span></div>
+<div class="info"><b>Culture & heritage</b><span id="culture"></span></div>
+<div class="info"><b>Traditional food</b><span id="food"></span></div>
+<div class="info"><b>Festivals</b><span id="festivals"></span></div>
+<div class="info"><b>Dance forms</b><span id="dance"></span></div>
+<div class="info"><b>Places to explore</b><span id="places"></span></div>
+</div>
+<div class="travel"><h3>Travel & Geography</h3><div class="facts">
+<div class="fact"><b>Population</b><span id="population">2011 Census figure not included in this edition</span></div>
+<div class="fact"><b>Neighbouring states</b><span id="neighbors">See a map for neighbouring states</span></div>
+<div class="fact"><b>Important rivers</b><span id="rivers">Explore the major river systems of this state</span></div>
+<div class="fact"><b>Lakes & waterbodies</b><span id="water">Explore notable lakes and reservoirs</span></div>
+</div></div>
+</section>
+</div>
 </main>
-<footer><strong>INCREDIBLE INDIA</strong> · An educational project celebrating India's diversity</footer>
-
+<footer><b>INCREDIBLE INDIA</b> · An educational project celebrating India's diversity</footer>
 <script>
 "use strict";
 const states = [
@@ -163,4 +78,52 @@ const states = [
 {name:"Uttarakhand",capital:"Dehradun (winter), Gairsain (summer)",languages:"Hindi, Garhwali, Kumaoni",culture:"Mountain traditions, folk music and woollen crafts",food:"Kafuli, Aloo ke Gutke, Bal Mithai",festivals:"Harela, Phool Dei, Nanda Devi Raj Jat",dance:"Chholiya, Langvir Nritya",places:"Kedarnath, Nainital, Valley of Flowers"},
 {name:"West Bengal",capital:"Kolkata",languages:"Bengali, Nepali, Hindi",culture:"Literature, terracotta temples, handloom and arts",food:"Macher Jhol, Rasgulla, Mishti Doi",festivals:"Durga Puja, Poila Boishakh",dance:"Purulia Chhau, Gaudiya Nritya",places:"Victoria Memorial, Sundarbans, Darjeeling"}
 ];
-const stateExtras = {"Andhra Pradesh":{"population":"49,386,799","cm":"Please verify the current officeholder on the official state government website.","neighbors":"Telangana, Chhattisgarh, Odisha, Karnataka, Tamil Nadu","rivers":"Godavari, Krishna, Penna, Vamsadhara","water":"Kolleru Lake, Pulicat Lake, Nagarjuna Sagar Reservoir"},"Arunachal Pradesh":{"population":"1,383,727","cm":"Please verify the current officeholder on the official state government website.","neighbors":"Assam, Nagaland","rivers":"Siang, Subansiri, Lohit, Kameng","water":"Sela Lake, Sangestar Tso"},"Assam":{"population":"31,205,576","cm":"Please verify the current officeholder on the official state government website.","neighbors":"Arunachal Pradesh, Nagaland, Manipur, Mizoram, Tripura, Meghalaya, West Bengal","rivers":"Brahmaputra, Barak, Manas, Subansiri","water":"Deepor Beel, Chandubi Lake, Son Beel"},"Bihar":{"population":"104,099,452","cm":"Please verify the current officeholder on the official state government website.","neighbors":"Uttar Pradesh, Jharkhand, West Bengal","rivers":"Ganga, Kosi, Gandak, Son, Bagmati","water":"Kanwar Lake, Ghora Katora Lake, Durgawati Reservoir"},"Chhattisgarh":{"population":"25,545,198","cm":"Please verify the current officeholder on the official state government website.","neighbors":"Madhya Pradesh, Maharashtra, Telangana, Andhra Pradesh, Odisha, Jharkhand, Uttar Pradesh","rivers":"Mahanadi, Indravati, Hasdeo, Shivnath","water":"Gangrel Reservoir, Hasdeo Bango Reservoir, Dalpat Sagar"},"Goa":{"population":"1,458,545","cm":"Please verify the current officeholder on the official state government websi
+const stateList = document.getElementById("stateList");
+const search = document.getElementById("search");
+const resultCount = document.getElementById("resultCount");
+let selectedState = "Andhra Pradesh";
+function showState(state) {
+  selectedState = state.name;
+  document.getElementById("stateName").textContent = state.name;
+  document.getElementById("intro").textContent = "Discover the traditions and landmarks of " + state.name + ".";
+  ["capital","languages","culture","food","festivals","dance","places"].forEach(key => {
+    document.getElementById(key).textContent = state[key] || "Information coming soon";
+  });
+  // Reset optional facts safely instead of showing another state's information.
+  document.getElementById("population").textContent = "2011 Census figure not included in this edition";
+  document.getElementById("neighbors").textContent = "See a map for neighbouring states";
+  document.getElementById("rivers").textContent = "Explore the major river systems of this state";
+  document.getElementById("water").textContent = "Explore notable lakes and reservoirs";
+  document.querySelectorAll(".state-btn").forEach(btn => {
+    const active = btn.dataset.state === state.name;
+    btn.classList.toggle("active", active);
+    btn.setAttribute("aria-pressed", String(active));
+  });
+}
+function renderStates(filter="") {
+  const matches = states.filter(s => s.name.toLowerCase().includes(filter.trim().toLowerCase()));
+  stateList.replaceChildren();
+  matches.forEach(state => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "state-btn";
+    btn.textContent = state.name;
+    btn.dataset.state = state.name;
+    btn.addEventListener("click", () => showState(state));
+    stateList.appendChild(btn);
+  });
+  resultCount.textContent = matches.length + (matches.length === 1 ? " state found" : " states found");
+  if (matches.length && !matches.some(s => s.name === selectedState)) showState(matches[0]);
+  if (!matches.length) {
+    const msg = document.createElement("p");
+    msg.className = "muted";
+    msg.textContent = "No state found. Try another name.";
+    stateList.appendChild(msg);
+  }
+}
+search.addEventListener("input", () => renderStates(search.value));
+renderStates();
+showState(states[0]);
+</script>
+</body>
+</html>
