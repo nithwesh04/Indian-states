@@ -16,6 +16,16 @@ main{width:min(1200px,94%);margin:24px auto}.toolbar{display:flex;gap:12px;align
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}.info{background:#f7f9fb;border:1px solid #e8edf2;border-radius:11px;padding:13px}.info b{display:block;color:var(--blue);font-size:11px;text-transform:uppercase;letter-spacing:.7px;margin-bottom:5px}.info span{font-size:14px;overflow-wrap:anywhere}
 .travel{margin-top:20px;border-top:1px solid var(--line);padding-top:16px}.travel h3{color:var(--navy);margin:0 0 10px}.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.fact{background:#fff9ed;border:1px solid #efdfbd;border-radius:10px;padding:12px;font-size:13px}.fact b{display:block;color:#806025;font-size:10px;text-transform:uppercase;letter-spacing:.7px;margin-bottom:4px}
 footer{text-align:center;color:#778696;font-size:12px;padding:24px}
+
+.gallery-section{margin-top:22px;border-top:1px solid var(--line);padding-top:18px}
+.gallery-tabs{display:flex;gap:7px;flex-wrap:wrap;margin:13px 0}
+.gallery-tab{border:1px solid #dce5ec;background:#f8fafc;color:var(--blue);padding:8px 12px;border-radius:22px;font-size:12px;font-weight:bold;cursor:pointer}
+.gallery-tab.active{background:var(--blue);color:white}
+.photo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.photo{border:1px solid var(--line);border-radius:11px;overflow:hidden;background:white}
+.photo img{width:100%;height:145px;display:block;object-fit:cover;background:#edf2f6}
+.photo a{display:block;padding:8px 10px;font-size:12px;color:var(--blue);text-decoration:none;font-weight:bold}
+.gallery-status{font-size:12px;color:var(--muted);padding:10px;background:#f7f9fb;border-radius:9px}
 @media(max-width:760px){.layout{grid-template-columns:1fr}.grid,.facts{grid-template-columns:1fr}#stateList{grid-template-columns:repeat(2,minmax(0,1fr))}.panel{padding:15px}}
 </style>
 </head>
@@ -42,6 +52,15 @@ footer{text-align:center;color:#778696;font-size:12px;padding:24px}
 <div class="fact"><b>Important rivers</b><span id="rivers">Explore the major river systems of this state</span></div>
 <div class="fact"><b>Lakes & waterbodies</b><span id="water">Explore notable lakes and reservoirs</span></div>
 </div></div>
+
+<div class="gallery-section"><h3>Photo Gallery</h3><p class="muted">Choose a category to view photographs for the selected state.</p>
+<div class="gallery-tabs" id="galleryTabs">
+<button type="button" class="gallery-tab active" data-category="culture">Culture</button>
+<button type="button" class="gallery-tab" data-category="food">Food</button>
+<button type="button" class="gallery-tab" data-category="festivals">Festivals</button>
+<button type="button" class="gallery-tab" data-category="dance">Dance</button>
+<button type="button" class="gallery-tab" data-category="tourist attractions">Tourist Places</button></div>
+<div id="galleryStatus" class="gallery-status">Photos load with an internet connection.</div><div id="photoGrid" class="photo-grid"></div></div>
 </section>
 </div>
 </main>
@@ -124,6 +143,41 @@ function renderStates(filter="") {
 search.addEventListener("input", () => renderStates(search.value));
 renderStates();
 showState(states[0]);
+
+const photoGrid=document.getElementById("photoGrid");
+const galleryStatus=document.getElementById("galleryStatus");
+const galleryTabs=document.getElementById("galleryTabs");
+let currentCategory="culture",galleryRequest=0;
+const categoryTerms={culture:"traditional culture heritage crafts",food:"traditional food cuisine dish",festivals:"festival celebration",dance:"traditional dance performance","tourist attractions":"famous tourist attraction landmark"};
+async function loadPhotos(){
+ const id=++galleryRequest,state=selectedState,category=currentCategory;
+ photoGrid.replaceChildren();galleryStatus.textContent="Finding "+category+" photos for "+state+"...";
+ const q="filetype:bitmap "+state+" India "+categoryTerms[category];
+ const url="https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch="+encodeURIComponent(q)+"&gsrnamespace=6&gsrlimit=4&prop=imageinfo&iiprop=url&iiurlwidth=640&format=json&origin=*";
+ try{
+  const response=await fetch(url);if(!response.ok)throw Error();
+  const data=await response.json();if(id!==galleryRequest)return;
+  const pages=Object.values((data.query&&data.query.pages)||{}).filter(x=>x.imageinfo&&x.imageinfo[0]);
+  if(!pages.length){galleryStatus.textContent="No photos found. Try another category.";return;}
+  galleryStatus.textContent=pages.length+" photos found from Wikimedia Commons.";
+  pages.forEach(page=>{
+   const info=page.imageinfo[0],card=document.createElement("article");card.className="photo";
+   const img=document.createElement("img");img.loading="lazy";img.alt=page.title.replace(/^File:/,"");img.src=info.thumburl||info.url;
+   const a=document.createElement("a");a.href=info.descriptionurl||info.url;a.target="_blank";a.rel="noopener noreferrer";a.textContent=page.title.replace(/^File:/,"");
+   card.append(img,a);photoGrid.append(card);
+  });
+ }catch(e){if(id===galleryRequest)galleryStatus.textContent="Photos could not load. Check the internet connection and try again.";}
+}
+galleryTabs.addEventListener("click",e=>{
+ const b=e.target.closest("button[data-category]");if(!b)return;
+ currentCategory=b.dataset.category;
+ galleryTabs.querySelectorAll(".gallery-tab").forEach(x=>x.classList.toggle("active",x===b));
+ loadPhotos();
+});
+const oldShowState=showState;
+showState=function(state){oldShowState(state);loadPhotos();};
+loadPhotos();
+
 </script>
 </body>
 </html>
