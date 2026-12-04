@@ -3,213 +3,104 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#142f4a">
+<meta name="theme-color" content="#123c32">
+<meta name="description" content="Explore India's 28 states through culture, food, festivals, dance, geography and tourist attractions.">
 <title>Incredible India | Explore 28 States</title>
 <style>
-:root{--navy:#142f4a;--blue:#245b72;--gold:#c99a45;--ink:#263746;--muted:#687887;--line:#dfe6ed;--paper:#f3f6f9}
-*{box-sizing:border-box}body{margin:0;background:#f3f6f9;color:var(--ink);font-family:Arial,Segoe UI,sans-serif;line-height:1.55}
-.hero{background:linear-gradient(120deg,#10283f,#245b72);color:white;padding:42px 5%}.hero h1{font-size:clamp(34px,6vw,56px);margin:0 0 8px}.hero p{max-width:760px;margin:0;color:#e5edf3}
-main{width:min(1200px,94%);margin:24px auto}.toolbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:16px}input{flex:1;min-width:220px;padding:13px;border:1px solid #cbd6df;border-radius:10px;font-size:16px}.count{font-size:13px;color:var(--muted);font-weight:bold}
-.layout{display:grid;grid-template-columns:minmax(240px,.8fr) minmax(0,2fr);gap:18px;align-items:start}.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 8px 25px #142f4a0d;min-width:0}.panel h2{color:var(--navy);margin:0 0 6px}.muted{color:var(--muted);font-size:13px;margin:0}
-#stateList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:16px}.state-btn{padding:10px 8px;border:1px solid #dce5ec;border-radius:9px;background:#f8fafc;color:#30475a;text-align:left;font-weight:bold;font-size:12px;cursor:pointer}.state-btn:hover{border-color:var(--blue);background:#edf4f7}.state-btn.active{background:var(--navy);color:white;border-color:var(--navy)}
-#details{min-height:400px}.head{display:flex;justify-content:space-between;gap:12px;align-items:start;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:14px}.head h2{font-size:clamp(25px,4vw,34px);margin:0}.pill{background:#f8f0df;color:#806025;border-radius:20px;padding:6px 10px;font-size:10px;font-weight:bold}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}.info{background:#f7f9fb;border:1px solid #e8edf2;border-radius:11px;padding:13px}.info b{display:block;color:var(--blue);font-size:11px;text-transform:uppercase;letter-spacing:.7px;margin-bottom:5px}.info span{font-size:14px;overflow-wrap:anywhere}
-.travel{margin-top:20px;border-top:1px solid var(--line);padding-top:16px}.travel h3{color:var(--navy);margin:0 0 10px}.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.fact{background:#fff9ed;border:1px solid #efdfbd;border-radius:10px;padding:12px;font-size:13px}.fact b{display:block;color:#806025;font-size:10px;text-transform:uppercase;letter-spacing:.7px;margin-bottom:4px}
-footer{text-align:center;color:#778696;font-size:12px;padding:24px}
-
-.gallery-section{margin-top:22px;border-top:1px solid var(--line);padding-top:18px}
-.gallery-tabs{display:flex;gap:7px;flex-wrap:wrap;margin:13px 0}
-.gallery-tab{border:1px solid #dce5ec;background:#f8fafc;color:var(--blue);padding:8px 12px;border-radius:22px;font-size:12px;font-weight:bold;cursor:pointer}
-.gallery-tab.active{background:var(--blue);color:white}
-.photo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.photo{border:1px solid var(--line);border-radius:11px;overflow:hidden;background:white}
-.photo img{width:100%;height:145px;display:block;object-fit:cover;background:#edf2f6}
-.photo a{display:block;padding:8px 10px;font-size:12px;color:var(--blue);text-decoration:none;font-weight:bold}
-.gallery-status{font-size:12px;color:var(--muted);padding:10px;background:#f7f9fb;border-radius:9px}
-@media(max-width:760px){.layout{grid-template-columns:1fr}.grid,.facts{grid-template-columns:1fr}#stateList{grid-template-columns:repeat(2,minmax(0,1fr))}.panel{padding:15px}}
+:root{--forest:#123c32;--green:#1d6651;--saffron:#e9a23b;--cream:#fffaf0;--ink:#1d2b27;--muted:#64736d;--line:#e5e9e4;--white:#fff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+header{background:linear-gradient(120deg,#10392f,#1e6a52);color:white;padding:28px 5% 24px}
+.top{max-width:1200px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{font-size:13px;letter-spacing:2px;text-transform:uppercase;color:#f7c46e;font-weight:bold}
+h1{font-size:clamp(30px,5vw,54px);margin:10px 0 8px;line-height:1.05}
+header p{margin:0;color:#e2eee8;max-width:680px;line-height:1.6}
+.header-tag{border:1px solid #ffffff55;border-radius:30px;padding:10px 15px;font-size:13px}
+main{max-width:1200px;margin:25px auto;padding:0 18px}
+.layout{display:grid;grid-template-columns:290px 1fr;gap:22px;align-items:start}
+.panel,.content-card{background:white;border:1px solid var(--line);border-radius:16px;box-shadow:0 5px 18px #183b2b0a}
+.panel{padding:17px;position:sticky;top:12px}
+.panel h2{font-size:18px;margin:0 0 12px;color:var(--forest)}
+.search{width:100%;padding:12px;border:1px solid #d8e1da;border-radius:10px;font-size:14px;outline-color:var(--green);margin-bottom:12px}
+.state-list{display:grid;grid-template-columns:1fr 1fr;gap:7px;max-height:62vh;overflow:auto;padding-right:3px}
+.state-btn{border:1px solid #e5ebe6;background:#fbfdfb;padding:10px 8px;border-radius:9px;text-align:left;font-size:12px;color:#34453e;cursor:pointer}
+.state-btn:hover,.state-btn.active{background:#eaf4ee;border-color:#7cae91;color:#124632;font-weight:bold}
+.content-card{overflow:hidden;min-height:620px}
+.welcome{padding:25px}
+.hero{background:linear-gradient(120deg,#164b3c,#2b795d);color:white;padding:25px}
+.hero small{color:#f6c46d;text-transform:uppercase;letter-spacing:1.5px;font-weight:bold}
+.hero h2{font-size:32px;margin:8px 0}
+.hero p{line-height:1.6;color:#e5f0e9;margin:0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
+.stat{background:#ffffff18;border:1px solid #ffffff35;border-radius:10px;padding:12px}
+.stat b{display:block;font-size:19px}.stat span{font-size:11px;color:#e2eee8}
+.details{padding:22px}
+.section-title{font-size:19px;color:var(--forest);margin:25px 0 12px}
+.info-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.info{background:#fbfcfa;border:1px solid var(--line);padding:13px;border-radius:11px}
+.info b{display:block;color:var(--green);font-size:12px;text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px}
+.info span{font-size:14px;line-height:1.5}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{background:#edf5ef;color:#285943;border-radius:20px;padding:7px 10px;font-size:12px}
+.tabs{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}
+.tab{border:1px solid #dce6de;background:#fff;padding:9px 12px;border-radius:22px;font-size:12px;cursor:pointer}
+.tab.active{background:var(--forest);color:white;border-color:var(--forest)}
+.photo-status{font-size:12px;color:var(--muted);margin:8px 0 12px;line-height:1.5}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:11px}
+.photo{border:1px solid var(--line);border-radius:11px;overflow:hidden;background:#f6f8f5}
+.photo img{width:100%;height:145px;object-fit:cover;display:block;background:#e8eee8}
+.photo a{color:inherit;text-decoration:none}
+.photo .caption{padding:9px;font-size:12px;line-height:1.4}
+.photo .caption small{display:block;color:var(--muted);margin-top:4px}
+.route-note{font-size:13px;color:var(--muted);line-height:1.6}
+footer{text-align:center;color:#6d7a73;font-size:12px;padding:25px}
+.empty{padding:24px;text-align:center;color:var(--muted);background:#f8faf8;border-radius:12px}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.panel{position:static}.state-list{max-height:190px}.gallery{grid-template-columns:repeat(2,1fr)}.content-card{min-height:0}}
+@media(max-width:420px){.info-grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.photo img{height:120px}}
 </style>
 </head>
 <body>
-<header class="hero"><h1>Incredible India</h1><p>Explore India's 28 states through their culture, traditional food, festivals, dance forms and famous places.</p></header>
+<header><div class="top"><div><div class="brand">An educational journey across India</div><h1>Incredible India</h1><p>Explore the culture, traditions, geography, food and beautiful destinations of India's 28 states.</p></div><div class="header-tag">28 States · One Nation</div></div></header>
 <main>
-<div class="toolbar"><input id="search" type="search" placeholder="Search for a state..." aria-label="Search states"><span class="count" id="resultCount">28 states to explore</span></div>
 <div class="layout">
-<aside class="panel"><h2>Explore the States</h2><p class="muted">Tap any state name to open its details.</p><div id="stateList"></div></aside>
-<section class="panel" id="details" aria-live="polite">
-<div class="head"><div><h2 id="stateName">Andhra Pradesh</h2><p class="muted" id="intro">Select a state from the list to explore.</p></div><span class="pill">INDIA • 28 STATES</span></div>
-<div class="grid">
-<div class="info"><b>Capital</b><span id="capital"></span></div>
-<div class="info"><b>Languages</b><span id="languages"></span></div>
-<div class="info"><b>Culture & heritage</b><span id="culture"></span></div>
-<div class="info"><b>Traditional food</b><span id="food"></span></div>
-<div class="info"><b>Festivals</b><span id="festivals"></span></div>
-<div class="info"><b>Dance forms</b><span id="dance"></span></div>
-<div class="info"><b>Places to explore</b><span id="places"></span></div>
+<aside class="panel">
+<h2>Explore the States</h2>
+<input id="search" class="search" type="search" placeholder="Search a state..." aria-label="Search states">
+<div id="stateList" class="state-list"></div>
+<p class="route-note">Choose any state to explore its profile and online photo gallery.</p>
+</aside>
+<section class="content-card" id="content">
+<div class="welcome">
+<div class="hero"><small>Discover the diversity</small><h2>One country, many cultures</h2><p>India is home to 28 states, each with its own traditions, languages, landscapes and heritage. Select a state from the list to begin exploring.</p>
+<div class="stats"><div class="stat"><b>28</b><span>States</span></div><div class="stat"><b>1</b><span>United India</span></div><div class="stat"><b>Many</b><span>Living traditions</span></div></div></div>
+<h3 class="section-title">What you can explore</h3><div class="chips"><span class="chip">Culture</span><span class="chip">Food</span><span class="chip">Festivals</span><span class="chip">Dance forms</span><span class="chip">Tourist places</span><span class="chip">Rivers & waterbodies</span><span class="chip">Neighbouring states</span></div>
+<p class="route-note">Photographs are fetched from Wikimedia Commons when you open a state. An internet connection is needed. Search results can vary, so check images before presenting them.</p>
 </div>
-<div class="travel"><h3>Travel & Geography</h3><div class="facts">
-<div class="fact"><b>Population</b><span id="population">2011 Census figure not included in this edition</span></div>
-<div class="fact"><b>Neighbouring states</b><span id="neighbors">See a map for neighbouring states</span></div>
-<div class="fact"><b>Important rivers</b><span id="rivers">Explore the major river systems of this state</span></div>
-<div class="fact"><b>Lakes & waterbodies</b><span id="water">Explore notable lakes and reservoirs</span></div>
-</div></div>
-
-<div class="gallery-section"><h3>Photo Gallery</h3><p class="muted">Choose a category to view photographs for the selected state.</p>
-<div class="gallery-tabs" id="galleryTabs">
-<button type="button" class="gallery-tab active" data-category="culture">Culture</button>
-<button type="button" class="gallery-tab" data-category="food">Food</button>
-<button type="button" class="gallery-tab" data-category="festivals">Festivals</button>
-<button type="button" class="gallery-tab" data-category="dance">Dance</button>
-<button type="button" class="gallery-tab" data-category="tourist attractions">Tourist Places</button></div>
-<div id="galleryStatus" class="gallery-status">Photos load with an internet connection.</div><div id="photoGrid" class="photo-grid"></div></div>
 </section>
 </div>
 </main>
-<footer><b>INCREDIBLE INDIA</b> · An educational project celebrating India's diversity</footer>
+<footer>INcredible India · School Educational Project · Information is provided for learning purposes.</footer>
 <script>
-"use strict";
 const states = [
-{name:"Andhra Pradesh",capital:"Amaravati",languages:"Telugu, Urdu",culture:"Kalamkari hand-painted textiles, Kondapalli toys, Etikoppaka wooden crafts, leather puppetry and traditional handicrafts",food:"Pulihora, Gongura Pachadi, Pesarattu",festivals:"Ugadi, Sankranti, Tirupati Brahmotsavam",dance:"Kuchipudi, Dhimsa",places:"Tirumala, Araku Valley, Lepakshi"},
-{name:"Arunachal Pradesh",capital:"Itanagar",languages:"English and indigenous languages such as Nyishi and Adi",culture:"Tribal handloom, bamboo crafts and community traditions",food:"Thukpa, Momos, Zan",festivals:"Losar, Solung, Nyokum",dance:"Ponung, Aji Lhamu",places:"Tawang Monastery, Ziro Valley, Namdapha National Park"},
-{name:"Assam",capital:"Dispur",languages:"Assamese, Bodo, Bengali",culture:"Muga silk, tea gardens, mask-making and satras",food:"Khar, Masor Tenga, Pitha",festivals:"Bihu, Ambubachi Mela",dance:"Bihu, Sattriya",places:"Kaziranga National Park, Kamakhya Temple, Majuli"},
-{name:"Bihar",capital:"Patna",languages:"Hindi, Maithili, Bhojpuri, Magahi",culture:"Madhubani painting, folk traditions and ancient learning centres",food:"Litti Chokha, Thekua, Khaja",festivals:"Chhath Puja, Sonepur Mela",dance:"Jat-Jatin, Jhijhiya",places:"Bodh Gaya, Nalanda, Rajgir"},
-{name:"Chhattisgarh",capital:"Raipur",languages:"Hindi, Chhattisgarhi, Gondi",culture:"Tribal crafts, bell-metal work and folk traditions",food:"Chila, Fara, Muthia",festivals:"Bastar Dussehra, Hareli",dance:"Panthi, Raut Nacha",places:"Chitrakote Falls, Bastar, Sirpur"},
-{name:"Goa",capital:"Panaji",languages:"Konkani, Marathi",culture:"Indo-Portuguese architecture, music and coastal traditions",food:"Fish Curry Rice, Bebinca, Xacuti",festivals:"Carnival, Shigmo, Sao Joao",dance:"Fugdi, Dhalo, Dekhni",places:"Old Goa Churches, beaches, Dudhsagar Falls"},
-{name:"Gujarat",capital:"Gandhinagar",languages:"Gujarati, Hindi",culture:"Bandhani textiles, Patola weaving and folk arts",food:"Dhokla, Thepla, Undhiyu",festivals:"Navratri, Uttarayan, Rann Utsav",dance:"Garba, Dandiya Raas",places:"Statue of Unity, Rann of Kutch, Somnath Temple"},
-{name:"Haryana",capital:"Chandigarh",languages:"Hindi, Haryanvi, Punjabi",culture:"Folk music, traditional crafts and rural traditions",food:"Bajra Khichdi, Hara Dhania Cholia, Kadhi",festivals:"Teej, Baisakhi, Surajkund Mela",dance:"Phag, Dhamal",places:"Kurukshetra, Sultanpur National Park, Pinjore Gardens"},
-{name:"Himachal Pradesh",capital:"Shimla (capital); Dharamshala (second capital)",languages:"Hindi, Pahari languages",culture:"Mountain traditions, woollen crafts and wooden temples",food:"Dham, Siddu, Chha Gosht",festivals:"Kullu Dussehra, Minjar Fair",dance:"Nati",places:"Shimla, Manali, Dharamshala, Spiti Valley"},
-{name:"Jharkhand",capital:"Ranchi",languages:"Hindi, Santhali, Nagpuri, Ho",culture:"Tribal art, forests and traditional handicrafts",food:"Dhuska, Thekua, Chilka Roti",festivals:"Sarhul, Karma, Tusu",dance:"Seraikella Chhau, Jhumair",places:"Hundru Falls, Betla National Park, Deoghar"},
-{name:"Karnataka",capital:"Bengaluru",languages:"Kannada, Tulu, Konkani",culture:"Mysore silk, sandalwood carving and classical arts",food:"Bisi Bele Bath, Ragi Mudde, Mysore Pak",festivals:"Mysuru Dasara, Ugadi, Karaga",dance:"Dollu Kunitha, Yakshagana",places:"Hampi, Mysuru Palace, Coorg"},
-{name:"Kerala",capital:"Thiruvananthapuram",languages:"Malayalam",culture:"Backwaters, coir crafts and handloom traditions",food:"Appam with stew, Puttu, Sadya",festivals:"Onam, Vishu, Thrissur Pooram",dance:"Kathakali, Mohiniyattam, Theyyam",places:"Alappuzha, Munnar, Fort Kochi"},
-{name:"Madhya Pradesh",capital:"Bhopal",languages:"Hindi, Bundeli, Malvi",culture:"Tribal art, stone architecture and classical arts",food:"Poha, Dal Bafla, Bhutte Ka Kees",festivals:"Bhagoria, Khajuraho Dance Festival",dance:"Matki, Rai",places:"Khajuraho Temples, Sanchi Stupa, Kanha National Park"},
-{name:"Maharashtra",capital:"Mumbai",languages:"Marathi, Hindi",culture:"Warli art, forts and coastal traditions",food:"Vada Pav, Puran Poli, Misal Pav",festivals:"Ganesh Chaturthi, Gudi Padwa",dance:"Lavani, Koli Dance",places:"Ajanta and Ellora Caves, Gateway of India, Raigad Fort"},
-{name:"Manipur",capital:"Imphal",languages:"Meitei (Manipuri), English",culture:"Handloom weaving, traditional arts and martial arts",food:"Eromba, Kangshoi, Chamthong",festivals:"Yaoshang, Ningol Chakouba",dance:"Manipuri Ras Leela, Pung Cholom",places:"Loktak Lake, Kangla Fort, Keibul Lamjao National Park"},
-{name:"Meghalaya",capital:"Shillong",languages:"Khasi, Garo, English",culture:"Living root bridges, matrilineal traditions and weaving",food:"Jadoh, Dohneiiong, Tungrymbai",festivals:"Wangala, Nongkrem Dance Festival",dance:"Wangala, Nongkrem Dance",places:"Cherrapunji, Dawki, Living Root Bridges"},
-{name:"Mizoram",capital:"Aizawl",languages:"Mizo, English",culture:"Bamboo crafts, community life and traditional music",food:"Bai, Sawhchiar, Vawksa Rep",festivals:"Chapchar Kut, Mim Kut, Pawl Kut",dance:"Cheraw (Bamboo Dance), Khuallam",places:"Aizawl, Reiek, Phawngpui"},
-{name:"Nagaland",capital:"Kohima",languages:"English, Nagamese and Naga languages",culture:"Naga shawls, wood carving and rich tribal heritage",food:"Smoked Pork, Galho, Bamboo Shoot dishes",festivals:"Hornbill Festival, Moatsu",dance:"Chang Lo, Zeliang",places:"Kohima War Cemetery, Dzukou Valley, Kisama Heritage Village"},
-{name:"Odisha",capital:"Bhubaneswar",languages:"Odia",culture:"Pattachitra painting, silver filigree, appliqué work and Jagannath temple traditions",food:"Chhena Poda, Puri Mahaprasad, Khaja, Kakara Pitha, Poda Pitha, Pakhala Bhata",festivals:"Bali Jatra, Magha Saptami, Prathamastami, Kartika Purnima, Rath Yatra, Raja Parba",dance:"Odissi, Gotipua, Chhau",places:"Jagannath Temple, Konark Sun Temple, Chilika Lake"},
-{name:"Punjab",capital:"Chandigarh",languages:"Punjabi, Hindi",culture:"Phulkari embroidery, music and farming traditions",food:"Makki di Roti, Sarson da Saag, Amritsari Kulcha",festivals:"Baisakhi, Lohri, Gurpurab",dance:"Bhangra, Giddha",places:"Golden Temple, Jallianwala Bagh, Wagah Border"},
-{name:"Rajasthan",capital:"Jaipur",languages:"Hindi, Rajasthani languages",culture:"Forts, miniature painting, puppetry and textiles",food:"Dal Baati Churma, Gatte ki Sabzi, Ghevar",festivals:"Gangaur, Teej, Pushkar Fair",dance:"Ghoomar, Kalbelia",places:"Jaipur, Jaisalmer Fort, Udaipur"},
-{name:"Sikkim",capital:"Gangtok",languages:"Nepali, Sikkimese, Lepcha, English",culture:"Monasteries, mountain traditions and handloom crafts",food:"Momos, Thukpa, Phagshapa",festivals:"Losar, Saga Dawa, Pang Lhabsol",dance:"Singhi Chham, Maruni",places:"Tsomgo Lake, Nathula Pass, Rumtek Monastery"},
-{name:"Tamil Nadu",capital:"Chennai",languages:"Tamil",culture:"Dravidian temples, classical music and bronze sculpture",food:"Idli, Dosa, Pongal, Chettinad dishes",festivals:"Pongal, Tamil New Year, Thaipusam",dance:"Bharatanatyam, Karagattam",places:"Meenakshi Temple, Mahabalipuram, Ooty"},
-{name:"Telangana",capital:"Hyderabad",languages:"Telugu, Urdu",culture:"Deccani heritage, handlooms, Bathukamma and Bonalu traditions",food:"Hyderabadi Biryani, Sarva Pindi, Sakinalu",festivals:"Bathukamma, Bonalu, Sammakka Saralamma Jatara",dance:"Perini Shivatandavam, Lambadi",places:"Charminar, Golconda Fort, Ramappa Temple"},
-{name:"Tripura",capital:"Agartala",languages:"Bengali, Kokborok, English",culture:"Bamboo crafts, handloom and tribal traditions",food:"Mui Borok, Chakhwi, Wahan Mosdeng",festivals:"Kharchi Puja, Garia Puja, Ker Puja",dance:"Hojagiri, Garia",places:"Ujjayanta Palace, Neermahal, Unakoti"},
-{name:"Uttar Pradesh",capital:"Lucknow",languages:"Hindi, Urdu",culture:"Awadhi cuisine, chikankari embroidery and classical arts",food:"Kebabs, Tunday-style dishes, Petha",festivals:"Holi, Diwali, Kumbh Mela",dance:"Kathak, Raslila",places:"Taj Mahal, Varanasi Ghats, Fatehpur Sikri"},
-{name:"Uttarakhand",capital:"Dehradun (winter), Gairsain (summer)",languages:"Hindi, Garhwali, Kumaoni",culture:"Mountain traditions, folk music and woollen crafts",food:"Kafuli, Aloo ke Gutke, Bal Mithai",festivals:"Harela, Phool Dei, Nanda Devi Raj Jat",dance:"Chholiya, Langvir Nritya",places:"Kedarnath, Nainital, Valley of Flowers"},
-{name:"West Bengal",capital:"Kolkata",languages:"Bengali, Nepali, Hindi",culture:"Literature, terracotta temples, handloom and arts",food:"Macher Jhol, Rasgulla, Mishti Doi",festivals:"Durga Puja, Poila Boishakh",dance:"Purulia Chhau, Gaudiya Nritya",places:"Victoria Memorial, Sundarbans, Darjeeling"}
-];
-const stateList = document.getElementById("stateList");
-const search = document.getElementById("search");
-const resultCount = document.getElementById("resultCount");
-let selectedState = "Andhra Pradesh";
-function showState(state) {
-  selectedState = state.name;
-  document.getElementById("stateName").textContent = state.name;
-  document.getElementById("intro").textContent = "Discover the traditions and landmarks of " + state.name + ".";
-  ["capital","languages","culture","food","festivals","dance","places"].forEach(key => {
-    document.getElementById(key).textContent = state[key] || "Information coming soon";
-  });
-  // Reset optional facts safely instead of showing another state's information.
-  document.getElementById("population").textContent = "2011 Census figure not included in this edition";
-  document.getElementById("neighbors").textContent = "See a map for neighbouring states";
-  document.getElementById("rivers").textContent = "Explore the major river systems of this state";
-  document.getElementById("water").textContent = "Explore notable lakes and reservoirs";
-  document.querySelectorAll(".state-btn").forEach(btn => {
-    const active = btn.dataset.state === state.name;
-    btn.classList.toggle("active", active);
-    btn.setAttribute("aria-pressed", String(active));
-  });
-}
-function renderStates(filter="") {
-  const matches = states.filter(s => s.name.toLowerCase().includes(filter.trim().toLowerCase()));
-  stateList.replaceChildren();
-  matches.forEach(state => {
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "state-btn";
-    btn.textContent = state.name;
-    btn.dataset.state = state.name;
-    btn.addEventListener("click", () => showState(state));
-    stateList.appendChild(btn);
-  });
-  resultCount.textContent = matches.length + (matches.length === 1 ? " state found" : " states found");
-  if (matches.length && !matches.some(s => s.name === selectedState)) showState(matches[0]);
-  if (!matches.length) {
-    const msg = document.createElement("p");
-    msg.className = "muted";
-    msg.textContent = "No state found. Try another name.";
-    stateList.appendChild(msg);
-  }
-}
-search.addEventListener("input", () => renderStates(search.value));
-renderStates();
-showState(states[0]);
-
-const photoGrid=document.getElementById("photoGrid");
-const galleryStatus=document.getElementById("galleryStatus");
-const galleryTabs=document.getElementById("galleryTabs");
-let currentCategory="culture";
-
-function stateSlug(name){
-  return name.toLowerCase()
-    .normalize("NFD").replace(/[\u0300-\u036f]/g,"")
-    .replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
-}
-
-function loadPhotos(){
-  const slug=stateSlug(selectedState);
-  const category=currentCategory==="tourist attractions"
-    ? "tourist-attractions"
-    : currentCategory;
-  const filename=slug+"-"+category+".jpg";
-  const imagePath="images/"+filename;
-
-  photoGrid.replaceChildren();
-  galleryStatus.textContent="Loading "+filename+"...";
-
-  const card=document.createElement("article");
-  card.className="photo";
-  const img=document.createElement("img");
-  img.loading="lazy";
-  img.alt=selectedState+" - "+currentCategory;
-  img.src=imagePath;
-
-  img.addEventListener("load",()=>{
-    galleryStatus.textContent="Photo loaded from your images folder.";
-  },{once:true});
-
-  img.addEventListener("error",()=>{
-    photoGrid.replaceChildren();
-    galleryStatus.textContent=
-      "Photo not found: "+imagePath+
-      ". Check that the JPG is inside the images folder and the filename matches exactly.";
-  },{once:true});
-
-  const caption=document.createElement("a");
-  caption.href=imagePath;
-  caption.textContent=selectedState+" — "+currentCategory;
-  caption.addEventListener("click",e=>e.preventDefault());
-
-  card.append(img,caption);
-  photoGrid.append(card);
-}
-
-galleryTabs.addEventListener("click",e=>{
-  const b=e.target.closest("button[data-category]");
-  if(!b)return;
-  currentCategory=b.dataset.category;
-  galleryTabs.querySelectorAll(".gallery-tab").forEach(x=>
-    x.classList.toggle("active",x===b)
-  );
-  loadPhotos();
-});
-
-const oldShowState=showState;
-showState=function(state){
-  oldShowState(state);
-  loadPhotos();
-};
-loadPhotos();
-
-</script>
-</body>
-</html>
+{name:"Andhra Pradesh",capital:"Amaravati",languages:"Telugu, Urdu",population:"49.4 million (2011; undivided Andhra Pradesh figure is not comparable after state reorganisation)",neighbors:"Telangana, Karnataka, Tamil Nadu, Odisha, Chhattisgarh",rivers:"Godavari, Krishna, Penna, Vamsadhara",waters:"Pulicat Lake, Kolleru Lake, Bay of Bengal coast",food:"Pulihora, Gongura Pachadi, Pootharekulu, Bobbatlu, Pesarattu",festivals:"Sankranti, Ugadi, Dasara, Tirumala Brahmotsavam",dance:"Kuchipudi, Dhimsa, Veeranatyam",places:"Tirupati, Visakhapatnam, Araku Valley, Amaravati, Gandikota",route:"Major road and rail connections link Amaravati region with Vijayawada, Visakhapatnam and Tirupati."},
+{name:"Arunachal Pradesh",capital:"Itanagar",languages:"English, Nyishi and many tribal languages",population:"1.38 million (2011)",neighbors:"Assam, Nagaland; international borders with Bhutan, China and Myanmar",rivers:"Siang, Subansiri, Lohit, Kameng",waters:"Sela Lake, Sangetsar Lake",food:"Thukpa, Zan, bamboo-shoot dishes, Apong (traditional rice drink; non-alcoholic varieties vary)",festivals:"Losar, Solung, Nyokum, Dree",dance:"Bardo Chham, Ponung, Aji Lamu",places:"Tawang Monastery, Ziro Valley, Sela Pass, Namdapha National Park",route:"Mountain roads connect Itanagar with Tawang, Ziro and other districts; travel times depend on road conditions."},
+{name:"Assam",capital:"Dispur",languages:"Assamese, Bodo, Bengali and other languages",population:"31.2 million (2011)",neighbors:"Arunachal Pradesh, Nagaland, Manipur, Mizoram, Tripura, Meghalaya, West Bengal",rivers:"Brahmaputra, Barak, Manas, Subansiri",waters:"Deepor Beel, Chandubi Lake",food:"Khar, Masor Tenga, Pitha, Duck curry",festivals:"Bihu, Ambubachi Mela, Ali-Aye-Ligang",dance:"Bihu, Sattriya, Bagurumba",places:"Kaziranga National Park, Majuli, Kamakhya Temple, Sivasagar",route:"Guwahati is a major road, rail and air gateway to the state."},
+{name:"Bihar",capital:"Patna",languages:"Hindi, Urdu, Maithili, Bhojpuri and other languages",population:"104.1 million (2011)",neighbors:"Uttar Pradesh, Jharkhand, West Bengal; international border with Nepal",rivers:"Ganga, Kosi, Gandak, Son",waters:"Kanwar Lake, Ganga river system",food:"Litti Chokha, Sattu Paratha, Thekua, Khaja",festivals:"Chhath Puja, Sonepur Mela, Sama-Chakeva",dance:"Jat-Jatin, Bidesia, Jhijhiya",places:"Bodh Gaya, Nalanda, Rajgir, Vaishali, Patna Sahib",route:"Patna is the main transport hub; rail and highways connect major heritage destinations."},
+{name:"Chhattisgarh",capital:"Raipur",languages:"Hindi, Chhattisgarhi, Gondi and other tribal languages",population:"25.5 million (2011)",neighbors:"Madhya Pradesh, Maharashtra, Telangana, Andhra Pradesh, Odisha, Jharkhand, Uttar Pradesh",rivers:"Mahanadi, Indravati, Hasdeo, Shivnath",waters:"Gangrel Dam, Hasdeo Bango Reservoir",food:"Chila, Faraa, Bafauri, Muthia",festivals:"Bastar Dussehra, Hareli, Teeja, Madai",dance:"Panthi, Raut Nacha, Sua, Karma",places:"Chitrakote Falls, Tirathgarh Falls, Barnawapara, Sirpur",route:"Raipur is the principal rail, road and air gateway."},
+{name:"Goa",capital:"Panaji",languages:"Konkani, Marathi, English",population:"1.46 million (2011)",neighbors:"Maharashtra, Karnataka",rivers:"Mandovi, Zuari, Terekhol, Chapora",waters:"Dudhsagar Falls, Mayem Lake, Arabian Sea",food:"Goan Fish Curry, Bebinca, Xacuti, Poi",festivals:"Goa Carnival, Shigmo, Sao Joao, Christmas",dance:"Fugdi, Dekhni, Dhalo, Kunbi",places:"Basilica of Bom Jesus, Fort Aguada, Calangute, Dudhsagar Falls",route:"Panaji, Madgaon and Vasco da Gama are connected by road and rail."},
+{name:"Gujarat",capital:"Gandhinagar",languages:"Gujarati, Hindi",population:"60.4 million (2011)",neighbors:"Rajasthan, Madhya Pradesh, Maharashtra; international border with Pakistan",rivers:"Narmada, Sabarmati, Tapi, Mahi",waters:"Rann of Kutch, Nal Sarovar, Gulf of Khambhat",food:"Dhokla, Thepla, Undhiyu, Khandvi, Fafda-Jalebi",festivals:"Navratri, Uttarayan, Rann Utsav, Janmashtami",dance:"Garba, Dandiya Raas, Tippani",places:"Statue of Unity, Rann of Kutch, Somnath, Dwarka, Gir National Park",route:"Ahmedabad is a major transport hub; highways connect the state's major cities."},
+{name:"Haryana",capital:"Chandigarh",languages:"Hindi, Haryanvi, Punjabi",population:"25.4 million (2011)",neighbors:"Punjab, Himachal Pradesh, Rajasthan, Uttar Pradesh, Uttarakhand, Delhi",rivers:"Yamuna, Ghaggar, Markanda",waters:"Badkhal Lake, Damdama Lake, Sultanpur wetlands",food:"Bajra Khichdi, Hara Dhania Cholia, Mithe Chawal, Besan Masala Roti",festivals:"Teej, Baisakhi, Gita Jayanti, Surajkund Mela",dance:"Phag, Dhamal, Loor, Ghoomar",places:"Kurukshetra, Sultanpur National Park, Morni Hills, Surajkund",route:"Chandigarh, Gurugram and Faridabad are linked by major highways and rail."},
+{name:"Himachal Pradesh",capital:"Shimla (summer), Dharamshala (winter)",languages:"Hindi, Pahari languages",population:"6.86 million (2011)",neighbors:"Jammu and Kashmir, Ladakh, Punjab, Haryana, Uttarakhand; international border with China",rivers:"Sutlej, Beas, Ravi, Chenab, Yamuna",waters:"Chandra Taal, Renuka Lake, Gobind Sagar",food:"Dham, Siddu, Madra, Babru",festivals:"Kullu Dussehra, Minjar, Losar, Shivratri Mandi",dance:"Nati, Kayang, Chham",places:"Shimla, Manali, Dharamshala, Spiti Valley, Great Himalayan National Park",route:"Mountain highways connect Shimla, Manali and Dharamshala; check seasonal road advisories."},
+{name:"Jharkhand",capital:"Ranchi",languages:"Hindi, Santali, Nagpuri, Khortha and others",population:"32.99 million (2011)",neighbors:"Bihar, Uttar Pradesh, Chhattisgarh, Odisha, West Bengal",rivers:"Damodar, Subarnarekha, Koel, Barakar",waters:"Hundru Falls, Dassam Falls, Maithon Dam",food:"Dhuska, Thekua, Rugra, Chilka Roti",festivals:"Sarhul, Karma, Tusu, Sohrai",dance:"Chhau, Jhumair, Paika, Santhali dance",places:"Betla National Park, Netarhat, Deoghar, Hundru Falls",route:"Ranchi is the main transport centre, with rail and road links to other districts."},
+{name:"Karnataka",capital:"Bengaluru",languages:"Kannada, Tulu, Konkani, Urdu and others",population:"61.1 million (2011)",neighbors:"Goa, Maharashtra, Telangana, Andhra Pradesh, Tamil Nadu, Kerala",rivers:"Kaveri, Krishna, Tungabhadra, Sharavathi",waters:"KRS Reservoir, Jog Falls, Honnemaradu",food:"Bisi Bele Bath, Ragi Mudde, Mysore Pak, Dharwad Peda, Neer Dosa",festivals:"Mysuru Dasara, Ugadi, Karaga, Hampi Utsav",dance:"Yakshagana, Dollu Kunitha, Veeragase",places:"Hampi, Mysuru Palace, Coorg, Hoysala temples, Jog Falls",route:"Bengaluru is a major road, rail and air hub for the state."},
+{name:"Kerala",capital:"Thiruvananthapuram",languages:"Malayalam, English",population:"33.4 million (2011)",neighbors:"Karnataka, Tamil Nadu",rivers:"Periyar, Bharathapuzha, Pamba, Chaliyar",waters:"Vembanad Lake, Ashtamudi Lake, Kerala backwaters",food:"Puttu and Kadala Curry, Appam and Stew, Sadya, Avial",festivals:"Onam, Vishu, Thrissur Pooram, Theyyam festivals",dance:"Kathakali, Mohiniyattam, Thiruvathirakali, Theyyam",places:"Alappuzha, Munnar, Kochi, Wayanad, Periyar",route:"The coastal rail and road network links Thiruvananthapuram, Kochi and Kozhikode."},
+{name:"Madhya Pradesh",capital:"Bhopal",languages:"Hindi, Bundeli, Malvi, Bagheli and others",population:"72.6 million (2011)",neighbors:"Uttar Pradesh, Chhattisgarh, Maharashtra, Gujarat, Rajasthan",rivers:"Narmada, Chambal, Betwa, Son, Tapti",waters:"Bhojtal, Gandhi Sagar Reservoir, Tawa Reservoir",food:"Poha-Jalebi, Dal Bafla, Bhutte ka Kees, Mawa Bati",festivals:"Khajuraho Dance Festival, Bhagoria, Tansen Samaroh",dance:"Matki, Rai, Grida, Jawara",places:"Khajuraho, Sanchi, Bhimbetka, Kanha, Bandhavgarh, Ujjain",route:"Bhopal, Indore and Jabalpur connect important heritage and nature destinations."},
+{name:"Maharashtra",capital:"Mumbai",languages:"Marathi, Hindi",population:"112.4 million (2011)",neighbors:"Gujarat, Madhya Pradesh, Chhattisgarh, Telangana, Karnataka, Goa",rivers:"Godavari, Krishna, Bhima, Tapi",waters:"Lonar Lake, Koyna Reservoir, Arabian Sea",food:"Vada Pav, Misal Pav, Puran Poli, Modak, Pithla Bhakri",festivals:"Ganesh Chaturthi, Gudi Padwa, Dahi Handi, Ellora Festival",dance:"Lavani, Koli, Lezim, Tamasha",places:"Gateway of India, Ajanta and Ellora, Mahabaleshwar, Shirdi, Tadoba",route:"Mumbai and Pune are major transport hubs; railways connect much of the state."},
+{name:"Manipur",capital:"Imphal",languages:"Meitei (Manipuri), English and tribal languages",population:"2.86 million (2011)",neighbors:"Nagaland, Assam, Mizoram; international border with Myanmar",rivers:"Barak, Imphal, Iril, Thoubal",waters:"Loktak Lake, Pumlen Pat",food:"Eromba, Kangshoi, Chamthong, Chak-hao Kheer",festivals:"Yaoshang, Lai Haraoba, Ningol Chakouba, Cheiraoba",dance:"Manipuri Ras Leela, Pung Cholom, Thang-Ta",places:"Loktak Lake, Keibul Lamjao National Park, Kangla Fort",route:"Imphal is the main road and air gateway; road conditions can vary."},
+{name:"Meghalaya",capital:"Shillong",languages:"Khasi, Garo, English",population:"2.97 million (2011)",neighbors:"Assam; international border with Bangladesh",rivers:"Umngot, Simsang, Myntdu, Umiam",waters:"Umiam Lake, Ward's Lake, Dawki river",food:"Jadoh, Dohneiiong, Pumaloi, Tungrymbai",festivals:"Wangala, Nongkrem Dance Festival, Shad Suk Mynsiem",dance:"Wangala, Nongkrem, Shad Suk Mynsiem",places:"Cherrapunji, Mawlynnong, Dawki, Living Root Bridges, Shillong",route:"Shillong is connected to Guwahati by road; local routes lead to waterfalls and villages."},
+{name:"Mizoram",capital:"Aizawl",languages:"Mizo, English",population:"1.10 million (2011)",neighbors:"Tripura, Assam, Manipur; international borders with Bangladesh and Myanmar",rivers:"Tlawng, Tuivawl, Kolodyne, Tuirial",waters:"Palak Dil, Tam Dil",food:"Bai, Sawhchiar, Vawksa Rep, Mizo vegetables",festivals:"Chapchar Kut, Mim Kut, Pawl Kut",dance:"Cheraw (Bamboo Dance), Khuallam, Chheihlam",places:"Aizawl, Phawngpui, Reiek, Tam Dil, Vantawng Falls",route:"Aizawl is the main transport centre; hilly roads connect towns and villages."},
+{name:"Nagaland",capital:"Kohima",languages:"English, Nagamese and Naga languages",population:"1.98 million (2011)",neighbors:"Assam, Arunachal Pradesh, Manipur; international border with Myanmar",rivers:"Doyang, Dhansiri, Dikhu, Tizu",waters:"Doyang Reservoir, Shilloi Lake",food:"Smoked pork, bamboo-shoot dishes, Galho, Anishi",festivals:"Hornbill Festival, Moatsu, Sekrenyi, Aoling",dance:"Chang Lo, Zeliang dance, tribal warrior dances",places:"Kisama Heritage Village, Dzukou Valley, Kohima War Cemetery, Japfu Peak",route:"Kohima and Dimapur are linked by road; Dimapur is a major rail and air gateway."},
+{name:"Odisha",capital:"Bhubaneswar",languages:"Odia, Santali and other languages",population:"41.97 million (2011)",neighbors:"West Bengal, Jharkhand, Chhattisgarh, Andhra Pradesh",rivers:"Mahanadi, Brahmani, Baitarani, Subarnarekha",waters:"Chilika Lake, Ansupa Lake, Hirakud Reservoir",food:"Chhena Poda, Puri Mahaprasad, Khaja, Kakara Pitha, Poda Pitha, Pakhala Bhata",festivals:"Rath Yatra, Raja Parba, Durga Puja, Bali Jatra",dance:"Odissi, Gotipua, Mayurbhanj Chhau, Ghumura",places:"Konark Sun Temple, Jagannath Temple, Chilika Lake, Udayagiri-Khandagiri, Similipal",route:"Bhubaneswar is the main air, rail and road hub; Puri and Konark are connected by road."},
+{name:"Punjab",capital:"Chandigarh",languages:"Punjabi, Hindi",population:"27.7 million (2011)",neighbors:"Jammu and Kashmir, Himachal Pradesh, Haryana, Rajasthan; international border with Pakistan",rivers:"Sutlej, Beas, Ravi, Ghaggar",waters:"Harike Wetland, Ropar Wetland, Kanjli Wetland",food:"Makki di Roti and Sarson da Saag, Chole Bhature, Amritsari Kulcha, Lassi",festivals:"Baisakhi, Lohri, Gurpurab, Hola Mohalla",dance:"Bhangra, Giddha, Jhumar, Sammi",places:"Golden Temple, Jallianwala Bagh, Anandpur Sahib, Wagah-Attari border ceremony area",route:"Amritsar, Ludhiana and Jalandhar are linked by major roads and rail."},
+{name:"Rajasthan",capital:"Jaipur",languages:"Hindi, Rajasthani languages",population:"68.5 million (2011)",neighbors:"Punjab, Haryana, Uttar Pradesh, Madhya Pradesh, Gujarat; international border with Pakistan",rivers:"Chambal, Banas, Luni, Mahi",waters:"Sambhar Lake, Pichola Lake, Jaisamand Lake",food:"Dal Baati Churma, Gatte ki Sabzi, Ker Sangri, Ghewar",festivals:"Gangaur, Teej, Pushkar Fair, Desert Festival",dance:"Ghoomar, Kalbelia, Bhavai, Terah Taali",places:"Jaipur, Udaipur, Jaisalmer, Jodhpur, Ranthambore, Chittorgarh",route:"Jaipur is the major transport hub; heritage cities are connected by highways and rail."},
+{name:"Sikkim",capital:"Gangtok",languages:"Nepali, Sikkimese (Bhutia), Lepcha, English and others",population:"0.61 million (2011)",neighbors:"West Bengal; international borders with Nepal, Bhutan and China",rivers:"Teesta, Rangeet",waters:"Gurudongmar Lake, Tsomgo Lake, Khecheopalri Lake",food:"Momos, Thukpa, Phagshapa, Gundruk",festivals:"Losar, Saga Dawa, Pang Lhabsol, Losoong",dance:"Singhi Chham, Maruni, Yak dance",places:"Tsomgo Lake, Nathula Pass, Yumthang Valley, Rumtek Monastery",route:"Gangtok is reached by road from the Siliguri region; mountain routes may be weather-dependent."},
+{name:"Tamil Nadu",capital:"Chennai",languages:"Tamil, English",population:"72.1 million (2011)",neighbors:"Kerala, Karnataka, Andhra Pradesh",rivers:"Kaveri, Vaigai, Palar, Tamiraparani",waters:"Mettur Reservoir, Ooty Lake, Pulicat Lake",food:"Idli, Dosa, Pongal, Chettinad dishes, Filter Coffee",festivals:"Pongal, Tamil New Year, Karthigai Deepam, Thaipusam",dance:"Bharatanatyam, Karagattam, Kummi, Oyilattam",places:"Mahabalipuram, Madura
