@@ -147,35 +147,67 @@ showState(states[0]);
 const photoGrid=document.getElementById("photoGrid");
 const galleryStatus=document.getElementById("galleryStatus");
 const galleryTabs=document.getElementById("galleryTabs");
-let currentCategory="culture",galleryRequest=0;
-const categoryTerms={culture:"traditional culture heritage crafts",food:"traditional food cuisine dish",festivals:"festival celebration",dance:"traditional dance performance","tourist attractions":"famous tourist attraction landmark"};
-async function loadPhotos(){
- const id=++galleryRequest,state=selectedState,category=currentCategory;
- photoGrid.replaceChildren();galleryStatus.textContent="Finding "+category+" photos for "+state+"...";
- const q="filetype:bitmap "+state+" India "+categoryTerms[category];
- const url="https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch="+encodeURIComponent(q)+"&gsrnamespace=6&gsrlimit=4&prop=imageinfo&iiprop=url&iiurlwidth=640&format=json&origin=*";
- try{
-  const response=await fetch(url);if(!response.ok)throw Error();
-  const data=await response.json();if(id!==galleryRequest)return;
-  const pages=Object.values((data.query&&data.query.pages)||{}).filter(x=>x.imageinfo&&x.imageinfo[0]);
-  if(!pages.length){galleryStatus.textContent="No photos found. Try another category.";return;}
-  galleryStatus.textContent=pages.length+" photos found from Wikimedia Commons.";
-  pages.forEach(page=>{
-   const info=page.imageinfo[0],card=document.createElement("article");card.className="photo";
-   const img=document.createElement("img");img.loading="lazy";img.alt=page.title.replace(/^File:/,"");img.src=info.thumburl||info.url;
-   const a=document.createElement("a");a.href=info.descriptionurl||info.url;a.target="_blank";a.rel="noopener noreferrer";a.textContent=page.title.replace(/^File:/,"");
-   card.append(img,a);photoGrid.append(card);
-  });
- }catch(e){if(id===galleryRequest)galleryStatus.textContent="Photos could not load. Check the internet connection and try again.";}
+let currentCategory="culture";
+
+function stateSlug(name){
+  return name.toLowerCase()
+    .normalize("NFD").replace(/[\u0300-\u036f]/g,"")
+    .replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 }
+
+function loadPhotos(){
+  const slug=stateSlug(selectedState);
+  const category=currentCategory==="tourist attractions"
+    ? "tourist-attractions"
+    : currentCategory;
+  const filename=slug+"-"+category+".jpg";
+  const imagePath="images/"+filename;
+
+  photoGrid.replaceChildren();
+  galleryStatus.textContent="Loading "+filename+"...";
+
+  const card=document.createElement("article");
+  card.className="photo";
+  const img=document.createElement("img");
+  img.loading="lazy";
+  img.alt=selectedState+" - "+currentCategory;
+  img.src=imagePath;
+
+  img.addEventListener("load",()=>{
+    galleryStatus.textContent="Photo loaded from your images folder.";
+  },{once:true});
+
+  img.addEventListener("error",()=>{
+    photoGrid.replaceChildren();
+    galleryStatus.textContent=
+      "Photo not found: "+imagePath+
+      ". Check that the JPG is inside the images folder and the filename matches exactly.";
+  },{once:true});
+
+  const caption=document.createElement("a");
+  caption.href=imagePath;
+  caption.textContent=selectedState+" — "+currentCategory;
+  caption.addEventListener("click",e=>e.preventDefault());
+
+  card.append(img,caption);
+  photoGrid.append(card);
+}
+
 galleryTabs.addEventListener("click",e=>{
- const b=e.target.closest("button[data-category]");if(!b)return;
- currentCategory=b.dataset.category;
- galleryTabs.querySelectorAll(".gallery-tab").forEach(x=>x.classList.toggle("active",x===b));
- loadPhotos();
+  const b=e.target.closest("button[data-category]");
+  if(!b)return;
+  currentCategory=b.dataset.category;
+  galleryTabs.querySelectorAll(".gallery-tab").forEach(x=>
+    x.classList.toggle("active",x===b)
+  );
+  loadPhotos();
 });
+
 const oldShowState=showState;
-showState=function(state){oldShowState(state);loadPhotos();};
+showState=function(state){
+  oldShowState(state);
+  loadPhotos();
+};
 loadPhotos();
 
 </script>
